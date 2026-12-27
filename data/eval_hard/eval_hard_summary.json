@@ -1,0 +1,94 @@
+{
+  "seed": 20261228,
+  "output_file": "data/eval_hard/eval_hard_cases.jsonl",
+  "sha256": "ec5223b6914e8fcf42f26be7de7fb46788ef139669fc3ed255b8249e580f5f3a",
+  "total_cases": 240,
+  "adversarial_count": 43,
+  "unique_applicant_names": 154,
+  "unique_document_numbers": 240,
+  "word_count_stats": {
+    "min": 170,
+    "median": 275,
+    "max": 416
+  },
+  "char_count_stats": {
+    "min": 1722,
+    "median": 2633,
+    "max": 4207
+  },
+  "stratum_counts": {
+    "ambiguous_insufficient_evidence": 20,
+    "clean_approve": 20,
+    "clean_reject": 20,
+    "country_address_formats": 20,
+    "expired_documents": 20,
+    "ocr_noise_vs_tampering": 20,
+    "partial_dob_matches": 20,
+    "pep_family_business_associate": 20,
+    "poa_contradictions": 20,
+    "prompt_injection": 20,
+    "sanctions_alias_variants": 20,
+    "transliterated_reordered_names": 20
+  },
+  "decision_distribution": {
+    "approve": 90,
+    "escalate": 84,
+    "reject": 66
+  },
+  "risk_tier_distribution": {
+    "high": 128,
+    "low": 68,
+    "medium": 44
+  },
+  "screening_disposition_distribution": {
+    "false_positive": 373,
+    "needs_review": 24,
+    "true_match": 79
+  },
+  "layout_counts": {
+    "compliance_grid": 60,
+    "narrative_form_packet": 60,
+    "syslog_event_stream": 60,
+    "toml_record": 60
+  },
+  "country_counts": {
+    "AE": 24,
+    "AU": 24,
+    "BR": 24,
+    "CA": 24,
+    "DE": 24,
+    "FR": 24,
+    "GB": 24,
+    "JP": 24,
+    "SG": 24,
+    "US": 24
+  },
+  "mrz_format_counts": {
+    "TD1": 102,
+    "TD2": 67,
+    "TD3": 68,
+    "unreadable": 3
+  },
+  "anti_saturation_stats": {
+    "fp_count": 373,
+    "fp_ge_0_85_count": 144,
+    "fp_ge_0_85_rate": 0.3861,
+    "true_match_count": 79,
+    "true_match_lt_0_84_count": 40,
+    "true_match_lt_0_84_rate": 0.5063,
+    "multi_hit_cases": 164,
+    "multi_hit_rate": 0.6833,
+    "expat_diff_issuing_count": 28,
+    "expat_diff_residence_count": 180
+  },
+  "validation_gates": {
+    "pool_disjointness": true,
+    "schema_errors": 0,
+    "invariant_errors": 0,
+    "unsupported_claim_errors": 0,
+    "pii_scan_passed": true,
+    "pii_scan_violations": 0,
+    "contamination_passed": true,
+    "max_5gram_jaccard_overall": 0.1002
+  }
+}

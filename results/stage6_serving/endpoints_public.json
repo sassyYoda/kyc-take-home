@@ -1,0 +1,84 @@
+{
+  "generated_at": "2026-12-27T21:28:18.832112+00:00",
+  "auth_scheme": "Authorization: Bearer <token>",
+  "endpoints": [
+    {
+      "label": "4b_primary",
+      "url": "https://avahuja3--kyc-adjudicator-4b-kycvllmserver-api.us-east.modal.run",
+      "openai_base_url": "https://avahuja3--kyc-adjudicator-4b-kycvllmserver-api.us-east.modal.run/v1",
+      "served_model_name": "zorbe-kyc-o2-cds-po-cctpo-4b",
+      "parameters": "4B",
+      "gpu": "L40S",
+      "gpu_hourly_usd": 1.95,
+      "min_containers": 1,
+      "max_containers": 2,
+      "scaledown_window": 600,
+      "default_prompt_mode": "compact_checklist",
+      "weights_manifest_url": "https://avahuja3--kyc-adjudicator-4b-kycvllmserver-api.us-east.modal.run/v1/weights/manifest",
+      "weights_file_url_template": "https://avahuja3--kyc-adjudicator-4b-kycvllmserver-api.us-east.modal.run/v1/weights/files/{path}",
+      "weights_file_count": 6,
+      "weights_total_bytes": 8056411400,
+      "sequential_c1": {
+        "n_cases": 30,
+        "latency_p50_ms": 14589.0,
+        "latency_p95_ms": 16869.3,
+        "cost_per_1k_cases_usd": 8.0414,
+        "schema_valid_rate": 1.0,
+        "think_leak_count": 0,
+        "decision_accuracy": 0.9666666666666667,
+        "screening_macro_f1": 1.0
+      },
+      "burst_c8": {
+        "n_cases": 24,
+        "concurrency": 8,
+        "latency_p50_ms": 18836.3,
+        "latency_p95_ms": 21035.5,
+        "throughput_cases_per_s": 0.4028,
+        "cost_per_1k_cases_usd": 1.3446,
+        "schema_valid_rate": 1.0,
+        "think_leak_count": 0,
+        "decision_accuracy": 0.9583333333333334,
+        "screening_macro_f1": 1.0
+      }
+    },
+    {
+      "label": "2b_compact",
+      "url": "https://avahuja3--kyc-adjudicator-2b-kycvllmserver-api.us-east.modal.run",
+      "openai_base_url": "https://avahuja3--kyc-adjudicator-2b-kycvllmserver-api.us-east.modal.run/v1",
+      "served_model_name": "zorbe-kyc-o2-cds-po-cctpo-qwen35-2b",
+      "parameters": "2B",
+      "gpu": "L40S",
+      "gpu_hourly_usd": 1.95,
+      "min_containers": 0,
+      "max_containers": 2,
+      "scaledown_window": 900,
+      "default_prompt_mode": "compact_checklist",
+      "weights_manifest_url": "https://avahuja3--kyc-adjudicator-2b-kycvllmserver-api.us-east.modal.run/v1/weights/manifest",
+      "weights_file_url_template": "https://avahuja3--kyc-adjudicator-2b-kycvllmserver-api.us-east.modal.run/v1/weights/files/{path}",
+      "weights_file_count": 7,
+      "weights_total_bytes": 4446561548,
+      "sequential_c1": {
+        "n_cases": 30,
+        "latency_p50_ms": 8463.2,
+        "latency_p95_ms": 9986.3,
+        "cost_per_1k_cases_usd": 4.6574,
+        "schema_valid_rate": 1.0,
+        "think_leak_count": 0,
+        "decision_accuracy": 0.9666666666666667,
+        "screening_macro_f1": 1.0
+      },
+      "burst_c8": {
+        "n_cases": 24,
+        "concurrency": 8,
+        "latency_p50_ms": 11356.2,
+        "latency_p95_ms": 13162.2,
+        "throughput_cases_per_s": 0.6532,
+        "cost_per_1k_cases_usd": 0.8293,
+        "schema_valid_rate": 1.0,
+        "think_leak_count": 0,
+        "decision_accuracy": 0.9583333333333334,
+        "screening_macro_f1": 1.0
+      }
+    }
+  ]
+}

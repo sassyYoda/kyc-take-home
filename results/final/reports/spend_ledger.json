@@ -1,0 +1,78 @@
+{
+  "methodology": "Deduplicated per-(split, model_id, stage, prompt_mode, case_id) across non-archived results/**/*.jsonl, plus exact EAOR summary total_cost_usd logs and reconciled Stage 2-4 Modal GPU training spend from docs/writeup_draft.md.",
+  "deduplicated_eval_record_count": 90900,
+  "providers": {
+    "openai": {
+      "total_usd": 616.26,
+      "breakdown_usd": {
+        "smoke": 0.56,
+        "stage1_eval": 33.84,
+        "eval_hard_calibration": 23.66,
+        "stage5_ood_baseline": 22.71,
+        "stage3_teachers_v1_v2": 392.79,
+        "eaor_r1_1_7b_4b_8b": 84.5,
+        "eaor_finale_8b": 26.16,
+        "eaor_r2_stage5_b1_b2": 32.04
+      }
+    },
+    "anthropic": {
+      "total_usd": 72.81,
+      "breakdown_usd": {
+        "smoke": 0.74,
+        "stage1_eval": 43.41,
+        "eval_hard_calibration": 28.66
+      }
+    },
+    "google_gemini": {
+      "total_usd": 53.54,
+      "breakdown_usd": {
+        "smoke": 1.18,
+        "stage1_eval": 52.36
+      }
+    },
+    "together": {
+      "total_usd": 30.33,
+      "breakdown_usd": {
+        "smoke": 0.25,
+        "stage1_eval": 18.23,
+        "eval_hard_calibration": 0.79,
+        "stage3_deepseek_teachers_v1_v2_on_disk": 11.06,
+        "note_writeup_deepseek_v1_v2_logged": 23.58
+      }
+    },
+    "modal_gpu": {
+      "total_logged_usd": 185.72,
+      "eval_and_inference_proxy_usd": 70.81,
+      "eval_breakdown_usd": {
+        "stage1_modal_open_and_235b": 8.61,
+        "stage2_eval": 1.09,
+        "stage3_eval": 21.9,
+        "stage4_eval": 6.94,
+        "eval_hard_calibration": 0.12,
+        "stage5_hillclimb_eval_proxy_cost": 32.15
+      },
+      "stage2_to_4_training_reconciled_usd": 114.91,
+      "stage2_to_4_training_breakdown_usd": {
+        "dapt_v3": 0.68,
+        "stage3_sft_eaor_opd": 74.97,
+        "stage4_grpo": 39.26
+      },
+      "stage2_to_4_train_meta_runtime_hours": 25.59
+    }
+  },
+  "grand_total_logged_on_disk_usd": 958.66,
+  "unlogged_or_estimated_components": [
+    {
+      "component": "Early Stage 2/3 pilot & aborted Modal GPU runs",
+      "estimated_usd_note": "~$21 est. (noted in docs/writeup_draft.md; no JSONL cost record on disk)"
+    },
+    {
+      "component": "Stage 5 hillclimb Modal GPU training runs (Wave1/Wave2 SFT, O2 CDS-PO+CCTPO, EAOR R2 DPO, W2 O2P2/O2 across 1.7B/2B/4B/8B + Qwen3.5-2B/4B)",
+      "estimated_usd_note": "NOT logged in results/stage5_hillclimb/ metadata on disk; requires Modal billing dashboard export for exact figure (rough order-of-magnitude excluded from logged total to avoid fabricating numbers)."
+    },
+    {
+      "component": "Together DeepSeek v1/v2 teacher generation delta",
+      "estimated_usd_note": "On-disk Stage 3 Together JSONLs sum to $11.06; docs/writeup_draft.md reconciled $23.58 total (+$12.52 from intermediate teacher files)."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "total_records": 1200,
+  "seed_records": 48,
+  "generated_records": 1152,
+  "seed": 20260601,
+  "total_chars": 858240,
+  "approx_tokens": 214560,
+  "topics_covered": [
+    "adverse_media_materiality",
+    "cross_script_transliteration",
+    "fatf_rec_10_12",
+    "fincen_cdd_cip",
+    "icao_9303_mrz",
+    "international_address_standards",
+    "prompt_injection_escalation",
+    "sanctions_schemas_aliases"
+  ],
+  "counts_by_topic": {
+    "adverse_media_materiality": 150,
+    "cross_script_transliteration": 150,
+    "fatf_rec_10_12": 150,
+    "fincen_cdd_cip": 150,
+    "icao_9303_mrz": 150,
+    "international_address_standards": 150,
+    "prompt_injection_escalation": 150,
+    "sanctions_schemas_aliases": 150
+  },
+  "counts_by_kind": {
+    "qa": 498,
+    "reference_passage": 16,
+    "worked_example": 686
+  },
+  "sha256": "5bbefc9c03321fbcee9bd23077cf12df95e1a36b16688e31b76faffcce3f5238",
+  "eval_overlap_check": {
+    "checked": true,
+    "eval_path": "data/eval/eval_cases.jsonl",
+    "eval_cases_count": 250,
+    "passed": true,
+    "exact_hash_overlaps": 0,
+    "doc_number_overlaps": 0,
+    "full_name_overlaps": 0,
+    "listed_name_overlaps": 0,
+    "jaccard_threshold": 0.35,
+    "max_5gram_jaccard": 0.0135,
+    "offending_samples": []
+  }
+}

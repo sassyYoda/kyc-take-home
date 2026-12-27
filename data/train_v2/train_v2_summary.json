@@ -1,0 +1,278 @@
+{
+  "seed": 20261226,
+  "train_v2": {
+    "count": 5000,
+    "unique_applicant_names": 834,
+    "unique_document_numbers": 5000,
+    "expat_cross_nationality_cases": 2148,
+    "word_count_stats": {
+      "min": 130,
+      "median": 214,
+      "max": 394
+    },
+    "char_count_stats": {
+      "min": 1513,
+      "median": 2245,
+      "max": 5391
+    },
+    "strata": {
+      "ambiguous_insufficient_evidence": 200,
+      "clean_approve": 750,
+      "clean_reject": 450,
+      "country_address_formats": 300,
+      "expired_documents": 350,
+      "ocr_noise_vs_tampering": 650,
+      "partial_dob_matches": 450,
+      "pep_family_business_associate": 300,
+      "poa_contradictions": 400,
+      "prompt_injection": 250,
+      "sanctions_alias_variants": 450,
+      "transliterated_reordered_names": 450
+    },
+    "decisions": {
+      "approve": 1893,
+      "escalate": 2052,
+      "reject": 1055
+    },
+    "risk_tiers": {
+      "high": 2289,
+      "low": 1781,
+      "medium": 930
+    },
+    "layouts": {
+      "analyst_brief": 833,
+      "ocr_bundle_v2": 833,
+      "tsv_ledger": 833,
+      "webhook_payload": 833,
+      "xml_dossier": 834,
+      "yaml_intake": 834
+    },
+    "countries": {
+      "AE": 500,
+      "AU": 500,
+      "BR": 500,
+      "CA": 500,
+      "DE": 500,
+      "FR": 500,
+      "GB": 500,
+      "JP": 500,
+      "SG": 500,
+      "US": 500
+    },
+    "script_groups": {
+      "arabic": 514,
+      "cyrillic": 400,
+      "east_asian": 342,
+      "latin": 3744
+    },
+    "mrz_formats": {
+      "TD1": 1990,
+      "TD2": 1023,
+      "TD3": 1937,
+      "unreadable": 50
+    },
+    "screening_hit_counts": {
+      "0": 2224,
+      "1": 2300,
+      "2": 385,
+      "3": 61,
+      "4": 30
+    }
+  },
+  "ood_stress_dev": {
+    "count": 250,
+    "unique_applicant_names": 87,
+    "unique_document_numbers": 250,
+    "expat_cross_nationality_cases": 111,
+    "word_count_stats": {
+      "min": 201,
+      "median": 255,
+      "max": 370
+    },
+    "char_count_stats": {
+      "min": 1625,
+      "median": 2009,
+      "max": 2979
+    },
+    "strata": {
+      "ambiguous_insufficient_evidence": 10,
+      "clean_approve": 35,
+      "clean_reject": 20,
+      "country_address_formats": 15,
+      "expired_documents": 15,
+      "ocr_noise_vs_tampering": 30,
+      "partial_dob_matches": 25,
+      "pep_family_business_associate": 15,
+      "poa_contradictions": 20,
+      "prompt_injection": 15,
+      "sanctions_alias_variants": 25,
+      "transliterated_reordered_names": 25
+    },
+    "decisions": {
+      "approve": 95,
+      "escalate": 103,
+      "reject": 52
+    },
+    "risk_tiers": {
+      "high": 116,
+      "low": 90,
+      "medium": 44
+    },
+    "layouts": {
+      "audit_memo": 84,
+      "ini_config_packet": 83,
+      "prose_casefile": 83
+    },
+    "countries": {
+      "AE": 26,
+      "AU": 24,
+      "BR": 24,
+      "CA": 24,
+      "DE": 26,
+      "FR": 24,
+      "GB": 26,
+      "JP": 26,
+      "SG": 24,
+      "US": 26
+    },
+    "script_groups": {
+      "arabic": 11,
+      "cyrillic": 8,
+      "east_asian": 8,
+      "latin": 223
+    },
+    "mrz_formats": {
+      "TD1": 99,
+      "TD2": 52,
+      "TD3": 96,
+      "unreadable": 3
+    },
+    "screening_hit_counts": {
+      "0": 108,
+      "1": 120,
+      "2": 19,
+      "3": 2,
+      "4": 1
+    }
+  },
+  "validation_gates": {
+    "pool_disjointness": true,
+    "train_v2_pii_scan_passed": true,
+    "train_v2_pii_violations": 0,
+    "ood_dev_pii_scan_passed": true,
+    "ood_dev_pii_violations": 0,
+    "contamination_passed": true,
+    "contamination_summary": {
+      "train_v2_vs_eval": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0513,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_eval": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0189,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_train_v2": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0639,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_train_v1": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0101,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_dev_v1": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0079,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_domain_corpus_v1": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0077,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_domain_corpus_scaled": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0084,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_domain_corpus_v2": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0052,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_domain_corpus_v3": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0071,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      },
+      "ood_dev_vs_dapt_v3_sft": {
+        "passed": true,
+        "max_5gram_jaccard": 0.0084,
+        "overlap_counts": {
+          "exact_packet_hash": 0,
+          "applicant_full_name": 0,
+          "document_number": 0,
+          "screening_listed_name": 0,
+          "ngram_5_jaccard": 0
+        }
+      }
+    }
+  }
+}

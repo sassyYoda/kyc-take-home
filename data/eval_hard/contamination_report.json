@@ -1,0 +1,238 @@
+{
+  "passed": true,
+  "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+  "audit_count": 10,
+  "max_5gram_jaccard_overall": 0.1002,
+  "audits": {
+    "eval_hard_vs_eval_v1": {
+      "passed": true,
+      "train_path": "data/eval/eval_cases.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 250,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0256,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_train_v1": {
+      "passed": true,
+      "train_path": "data/train/train_cases.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2000,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.004,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_dev_v1": {
+      "passed": true,
+      "train_path": "data/train/dev_cases.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 50,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0024,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_train_v2": {
+      "passed": true,
+      "train_path": "data/train_v2/train_v2_cases.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 5000,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_ood_stress_dev": {
+      "passed": true,
+      "train_path": "data/train_v2/ood_stress_dev.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 250,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0483,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_domain_corpus_v1": {
+      "passed": true,
+      "train_path": "data/domain/kyc_domain_corpus.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 48,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_domain_corpus_scaled": {
+      "passed": true,
+      "train_path": "data/domain/kyc_domain_corpus_scaled.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1200,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0032,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_domain_corpus_v2": {
+      "passed": true,
+      "train_path": "data/domain/kyc_domain_corpus_v2.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1350,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0072,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_domain_corpus_v3": {
+      "passed": true,
+      "train_path": "data/domain/kyc_domain_corpus_v3.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1600,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0074,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    },
+    "eval_hard_vs_dapt_v3_sft": {
+      "passed": true,
+      "train_path": "data/train_v2/dapt_v3_sft.jsonl",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1600,
+      "eval_count": 240,
+      "jaccard_threshold": 0.35,
+      "max_5gram_jaccard": 0.0087,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {
+        "exact_packet_hash": [],
+        "applicant_full_name": [],
+        "document_number": [],
+        "screening_listed_name": [],
+        "ngram_5_jaccard": []
+      }
+    }
+  }
+}

@@ -1,0 +1,1570 @@
+{
+  "all_passed": true,
+  "jaccard_threshold": 0.35,
+  "global_max_5gram_jaccard": 0.1002,
+  "total_pairs_checked": 90,
+  "frozen_eval_splits": {
+    "id": {
+      "path": "data/eval/eval_cases.jsonl",
+      "sha256": "080fe02853c24758d386c482c7115dc4252c1d1e007a61fc16bcb7cb1a018daa",
+      "record_count": 250
+    },
+    "ood": {
+      "path": "data/train_v2/ood_stress_dev.jsonl",
+      "sha256": "429cbb5289c73fec6b25756152af5bd281d5f6f875f441e3fb3218474265dda6",
+      "record_count": 250
+    },
+    "hard": {
+      "path": "data/eval_hard/eval_hard_cases.jsonl",
+      "sha256": "ec5223b6914e8fcf42f26be7de7fb46788ef139669fc3ed255b8249e580f5f3a",
+      "record_count": 240
+    }
+  },
+  "pii_reports_on_disk": {
+    "eval_hard_pii_scan": {
+      "passed": true,
+      "mode_requested": "eval_case",
+      "detected_modes": {
+        "eval_case": 240
+      },
+      "total_records": 240,
+      "failing_record_count": 0,
+      "total_violations": 0,
+      "violation_counts": {},
+      "sample_violations": [],
+      "input_path": "data/eval_hard/eval_hard_cases.jsonl"
+    }
+  },
+  "audits": [
+    {
+      "train_path": "data/train/train_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 2000,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0063,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train/train_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 2000,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0101,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train/train_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2000,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.004,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v2/train_v2_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 5000,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v2/train_v2_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 5000,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v2/train_v2_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 5000,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/domain/kyc_domain_corpus_v3.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 1600,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.009,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/domain/kyc_domain_corpus_v3.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 1600,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0071,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/domain/kyc_domain_corpus_v3.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1600,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0074,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/cctpo_twins_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 1920,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0308,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/cctpo_twins_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 1920,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0504,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/cctpo_twins_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1920,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0766,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_batch2.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 2500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_batch2.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 2500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0625,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_batch2.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2500,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0874,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 2100,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0475,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 2100,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.061,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_hard_mine_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2100,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0882,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 256,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0424,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 256,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0564,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 256,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0734,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_sft.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 256,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0424,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_sft.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 256,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0564,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b1_sft.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 256,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0734,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 176,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 176,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0625,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 176,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_sft.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 176,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_sft.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 176,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0625,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_b2_sft.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 176,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 432,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 432,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0625,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_4b_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 432,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 216,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0424,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 216,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0587,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 216,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0734,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_sft.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 216,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0424,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_sft.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 216,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0587,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b1_sft.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 216,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0734,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 123,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0382,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 123,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0546,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 123,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_sft.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 123,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0382,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_sft.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 123,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0546,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_b2_sft.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 123,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_dpo.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 339,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0424,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_dpo.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 339,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0587,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/eaor_r2_8b_dpo.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 339,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0742,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase1_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 19544,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase1_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 19544,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase1_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 19544,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase2_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 3840,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0488,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase2_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 3840,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0625,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v32_phase2_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 3840,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0874,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 2743,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 2743,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0607,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2743,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.089,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_rubric.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 2743,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_rubric.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 2743,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0607,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_cctpo_compact_rubric.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 2743,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.089,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 14450,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 14450,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 14450,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_rubric.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 14450,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_rubric.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 14450,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/grpo_prompts_v3_compact_rubric.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 14450,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v32_compact_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 8757,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0488,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v32_compact_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 8757,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.061,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v32_compact_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 8757,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v33_compact_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 8757,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0488,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v33_compact_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 8757,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.061,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v33_compact_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 8757,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v3_compact_checklist.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 7600,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0488,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v3_compact_checklist.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 7600,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/sft_v3_compact_checklist.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 7600,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 8500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 8500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 8500,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo960_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 10420,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo960_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 10420,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo960_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 10420,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 9460,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0513,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 9460,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0639,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v2_v3_cctpo_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 9460,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.1002,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 3500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0344,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 3500,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0499,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 3500,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0886,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_contrast_cases.jsonl",
+      "eval_split": "id",
+      "eval_path": "data/eval/eval_cases.jsonl",
+      "train_count": 1720,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0273,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_contrast_cases.jsonl",
+      "eval_split": "ood",
+      "eval_path": "data/train_v2/ood_stress_dev.jsonl",
+      "train_count": 1720,
+      "eval_count": 250,
+      "passed": true,
+      "max_5gram_jaccard": 0.0465,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    },
+    {
+      "train_path": "data/train_v3/train_v3_contrast_cases.jsonl",
+      "eval_split": "hard",
+      "eval_path": "data/eval_hard/eval_hard_cases.jsonl",
+      "train_count": 1720,
+      "eval_count": 240,
+      "passed": true,
+      "max_5gram_jaccard": 0.0798,
+      "overlap_counts": {
+        "exact_packet_hash": 0,
+        "applicant_full_name": 0,
+        "document_number": 0,
+        "screening_listed_name": 0,
+        "ngram_5_jaccard": 0
+      },
+      "offending_samples": {}
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+[
+  {
+    "dst_file": "00__ood_gpt63_astra_best.jsonl",
+    "source_path": "results/stage5_baselines/ood_gpt63_astra_best.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "gpt-6.3-astra",
+      "stage": "baseline",
+      "prompt_mode": "best_prompt",
+      "parameters": null
+    },
+    "normalized": {
+      "model_id": "gpt-6.3-astra",
+      "stage": "baseline",
+      "prompt_mode": "best_prompt",
+      "parameters": "Prop."
+    }
+  },
+  {
+    "dst_file": "01__Qwen__Qwen3.5-2B__b5_baseline__compact_rubric.jsonl",
+    "source_path": "results/stage5_hillclimb/qwen35_baselines/ood_rubric/Qwen__Qwen3.5-2B__b5_baseline__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "b5_baseline",
+      "prompt_mode": "compact_rubric",
+      "parameters": "2B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "parameters": "2B"
+    }
+  },
+  {
+    "dst_file": "02__Qwen__Qwen3.5-4B__b5_baseline__compact_rubric.jsonl",
+    "source_path": "results/stage5_hillclimb/b5_bakeoff/ood/Qwen__Qwen3.5-4B__b5_baseline__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "b5_baseline",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "03__Qwen__Qwen3-4B__stage3_master_sft_v1v2_4b__compact_rubric.jsonl",
+    "source_path": "results/stage3/master_sft_v1v2/ood/Qwen__Qwen3-4B__stage3_master_sft_v1v2_4b__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage3_master_sft_v1v2_4b",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage3_master_sft_v1v2_4b",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "04__Qwen__Qwen3-8B__stage3_master_sft_v1v2_8b__compact_rubric.jsonl",
+    "source_path": "results/stage3/master_sft_v1v2/ood/Qwen__Qwen3-8B__stage3_master_sft_v1v2_8b__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage3_master_sft_v1v2_8b",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage3_master_sft_v1v2_8b",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "05__Qwen__Qwen3-1.7B__stage4_finale_1_7b_grpo_eaor_dpo_xgrammar__compact_rubric.jsonl",
+    "source_path": "results/stage4/finale_1_7b/ood/Qwen__Qwen3-1.7B__stage4_finale_1_7b_grpo_eaor_dpo_xgrammar__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "stage4_finale_1_7b_grpo_eaor_dpo_xgrammar",
+      "prompt_mode": "compact_rubric",
+      "parameters": "1.7B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "parameters": "1.7B"
+    }
+  },
+  {
+    "dst_file": "06__Qwen__Qwen3-4B__stage4_finale_4b_grpo_eaor_dpo_xgrammar__compact_rubric.jsonl",
+    "source_path": "results/stage4/finale_4b/ood/Qwen__Qwen3-4B__stage4_finale_4b_grpo_eaor_dpo_xgrammar__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage4_finale_4b_grpo_eaor_dpo_xgrammar",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "07__Qwen__Qwen3-8B__stage4_finale_8b_grpo_eaor_dpo_unguided__compact_rubric.jsonl",
+    "source_path": "results/stage4/finale_8b/ood/Qwen__Qwen3-8B__stage4_finale_8b_grpo_eaor_dpo_unguided__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage4_finale_8b_grpo_eaor_dpo_unguided",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage4_finale_eaor_dpo_ug",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "08__ext-rl-finale-8b-ckpt200__ext_rl_v2__compact_rubric.jsonl",
+    "source_path": "results/stage5_hillclimb/ext_rl_finale_8b_ckpt200/ood_2k/ext-rl-finale-8b-ckpt200__ext_rl_v2__compact_rubric.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "ext-rl-finale-8b-ckpt200",
+      "stage": "ext_rl_v2",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "ext_rl_v2__ext-rl-finale-8b-ckpt200",
+      "prompt_mode": "compact_rubric",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "09__qwen3-1.7b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/wave1_sft_1_7b/ood_think/qwen3-1.7b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "qwen3-1.7b-wave1-sft",
+      "stage": "wave1_sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "wave1_sft__qwen3-1.7b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    }
+  },
+  {
+    "dst_file": "10__o2-cds-po-cctpo-1.7b__o2_rl__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_1_7b/ood/o2-cds-po-cctpo-1.7b__o2_rl__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-cds-po-cctpo-1.7b",
+      "stage": "o2_rl",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl__o2-cds-po-cctpo-1.7b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    }
+  },
+  {
+    "dst_file": "11__o2-1.7b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_1_7b_swa/ood/o2-1.7b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-1.7b-swa",
+      "stage": "o2_rl_swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl_swa__o2-1.7b-swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "1.7B"
+    }
+  },
+  {
+    "dst_file": "12__qwen3-4b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/wave1_sft_4b/ood/qwen3-4b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "qwen3-4b-wave1-sft",
+      "stage": "wave1_sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "wave1_sft__qwen3-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "13__o2-cds-po-cctpo-4b__o2_rl__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_4b/ood/o2-cds-po-cctpo-4b__o2_rl__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-cds-po-cctpo-4b",
+      "stage": "o2_rl",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-4b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "14__o2-4b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_4b_swa/ood/o2-4b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-4b-swa",
+      "stage": "o2_rl_swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl_swa__o2-4b-swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "15__eaor-dpo-r2-4b__eaor_dpo_r2__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/eaor_dpo_r2_4b/ood/eaor-dpo-r2-4b__eaor_dpo_r2__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "eaor-dpo-r2-4b",
+      "stage": "eaor_dpo_r2",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-4b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "16__w2-o2p2-4b__w2_o2p2__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/w2_o2p2_4b/ood/w2-o2p2-4b__w2_o2p2__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "w2-o2p2-4b",
+      "stage": "w2_o2p2",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_o2p2__w2-o2p2-4b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "17__w2-soup-4b-a50__w2_soup__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/w2_soup_4b/ood/w2-soup-4b-a50__w2_soup__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "w2-soup-4b-a50",
+      "stage": "w2_soup",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_soup__w2-soup-4b-a50",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "18__qwen3-8b-wave1-sft-greedy__wave1_sft__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/wave1_sft_8b/ood/qwen3-8b-wave1-sft-greedy__wave1_sft__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "qwen3-8b-wave1-sft-greedy",
+      "stage": "wave1_sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "wave1_sft__qwen3-8b-wave1-sft-greedy",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "19__o2-cds-po-cctpo-8b__o2_rl__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_8b/ood/o2-cds-po-cctpo-8b__o2_rl__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-cds-po-cctpo-8b",
+      "stage": "o2_rl",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl__o2-cds-po-cctpo-8b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "20__o2-8b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_8b_swa/ood/o2-8b-swa__o2_rl_swa__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-8b-swa",
+      "stage": "o2_rl_swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl_swa__o2-8b-swa",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "21__eaor-dpo-r2-8b__eaor_dpo_r2__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/eaor_dpo_r2_8b/ood/eaor-dpo-r2-8b__eaor_dpo_r2__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "eaor-dpo-r2-8b",
+      "stage": "eaor_dpo_r2",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-8b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "22__w2-o2p2-8b__w2_o2p2__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/w2_o2p2_8b/ood/w2-o2p2-8b__w2_o2p2__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "w2-o2p2-8b",
+      "stage": "w2_o2p2",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_o2p2__w2-o2p2-8b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "23__w2-soup-8b-a50__w2_soup__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/w2_soup_8b/ood/w2-soup-8b-a50__w2_soup__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "w2-soup-8b-a50",
+      "stage": "w2_soup",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_soup__w2-soup-8b-a50",
+      "prompt_mode": "compact_checklist",
+      "parameters": "8B"
+    }
+  },
+  {
+    "dst_file": "24__qwen3.5-2b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/wave1_sft_qwen35_2b/ood/qwen3.5-2b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "qwen3.5-2b-wave1-sft",
+      "stage": "wave1_sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "2B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "wave1_sft__qwen3.5-2b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "2B"
+    }
+  },
+  {
+    "dst_file": "25__o2-cds-po-cctpo-qwen35-2b__o2_rl__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_qwen35_2b/ood/o2-cds-po-cctpo-qwen35-2b__o2_rl__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-cds-po-cctpo-qwen35-2b",
+      "stage": "o2_rl",
+      "prompt_mode": "compact_checklist",
+      "parameters": "2B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-2b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "2B"
+    }
+  },
+  {
+    "dst_file": "26__qwen3.5-4b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/wave1_sft_qwen35_4b/ood/qwen3.5-4b-wave1-sft__wave1_sft__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "qwen3.5-4b-wave1-sft",
+      "stage": "wave1_sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "wave1_sft__qwen3.5-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "27__o2-cds-po-cctpo-qwen35-4b__o2_rl__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/o2_cds_po_cctpo_qwen35_4b/ood/o2-cds-po-cctpo-qwen35-4b__o2_rl__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "o2-cds-po-cctpo-qwen35-4b",
+      "stage": "o2_rl",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-4b",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  },
+  {
+    "dst_file": "28__w2-qwen35-4b-sft-o2-a50__w2_soup__compact_checklist.jsonl",
+    "source_path": "results/stage5_hillclimb/w2_soup_qwen35_4b/ood/w2-qwen35-4b-sft-o2-a50__w2_soup__compact_checklist.jsonl",
+    "record_count": 250,
+    "original": {
+      "model_id": "w2-qwen35-4b-sft-o2-a50",
+      "stage": "w2_soup",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    },
+    "normalized": {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "w2_soup__w2-qwen35-4b-sft-o2-a50",
+      "prompt_mode": "compact_checklist",
+      "parameters": "4B"
+    }
+  }
+]

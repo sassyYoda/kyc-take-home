@@ -1,0 +1,1011 @@
+{
+  "metadata": {
+    "timestamp_utc": "2026-12-27T21:13:56.295542+00:00",
+    "judge_model": "claude-opus-5-6",
+    "provider": "anthropic",
+    "cache_path": "results/cache/narrative_judge.jsonl",
+    "hard_seed": 42,
+    "hard_per_stratum": 5,
+    "hard_slice_case_ids": [
+      "EHARD-0003",
+      "EHARD-0004",
+      "EHARD-0005",
+      "EHARD-0014",
+      "EHARD-0018",
+      "EHARD-0021",
+      "EHARD-0022",
+      "EHARD-0023",
+      "EHARD-0027",
+      "EHARD-0028",
+      "EHARD-0045",
+      "EHARD-0047",
+      "EHARD-0049",
+      "EHARD-0051",
+      "EHARD-0054",
+      "EHARD-0063",
+      "EHARD-0064",
+      "EHARD-0071",
+      "EHARD-0073",
+      "EHARD-0079",
+      "EHARD-0083",
+      "EHARD-0084",
+      "EHARD-0088",
+      "EHARD-0090",
+      "EHARD-0100",
+      "EHARD-0106",
+      "EHARD-0109",
+      "EHARD-0112",
+      "EHARD-0113",
+      "EHARD-0115",
+      "EHARD-0123",
+      "EHARD-0124",
+      "EHARD-0130",
+      "EHARD-0133",
+      "EHARD-0138",
+      "EHARD-0141",
+      "EHARD-0146",
+      "EHARD-0148",
+      "EHARD-0149",
+      "EHARD-0155",
+      "EHARD-0161",
+      "EHARD-0167",
+      "EHARD-0174",
+      "EHARD-0177",
+      "EHARD-0178",
+      "EHARD-0182",
+      "EHARD-0189",
+      "EHARD-0192",
+      "EHARD-0195",
+      "EHARD-0200",
+      "EHARD-0202",
+      "EHARD-0203",
+      "EHARD-0207",
+      "EHARD-0212",
+      "EHARD-0220",
+      "EHARD-0221",
+      "EHARD-0224",
+      "EHARD-0228",
+      "EHARD-0229",
+      "EHARD-0237"
+    ],
+    "max_cost_usd": 35.0,
+    "workers": 8,
+    "dry_run": false
+  },
+  "anthropic_usage": {
+    "mode": "batch",
+    "batch_id": "msgbatch_01WUdHGBkHoG5P3ps8j9UB5a",
+    "api_calls": 1418,
+    "batch_api_calls": 1418,
+    "realtime_retry_calls": 0,
+    "retries_used": 0,
+    "input_tokens": 2534403,
+    "output_tokens": 1376871,
+    "thinking_tokens": 1098623,
+    "cache_read_input_tokens": 0,
+    "cache_creation_input_tokens": 0,
+    "rate_input_usd_per_1m": 2.5,
+    "rate_output_usd_per_1m": 12.5,
+    "batch_cost_usd": 23.546895,
+    "realtime_retry_cost_usd": 0.0,
+    "estimated_cost_usd": 23.546895
+  },
+  "results": {
+    "id": [
+      {
+        "split": "id",
+        "model_label": "o2-cds-po-cctpo-4b",
+        "prediction_file": "results/stage5_hillclimb/o2_cds_po_cctpo_4b/id/o2-cds-po-cctpo-4b__o2_rl__compact_checklist.jsonl",
+        "case_count": 250,
+        "valid_json_count": 250,
+        "scored_narrative_count": 250,
+        "llm_judge_count": 250,
+        "fallback_count": 0,
+        "cached_count": 250,
+        "total_sentences": 1708,
+        "sentence_count_valid_count": 249,
+        "sentence_count_valid_rate": 0.996,
+        "llm_unsupported_sentence_count": 78,
+        "llm_unsupported_claims_rate": 0.0457,
+        "llm_case_mean_unsupported_rate": 0.0453,
+        "llm_cases_with_flagged_claim": 57,
+        "llm_case_flagged_rate": 0.228,
+        "det_unsupported_sentence_count": 12,
+        "det_unsupported_claims_rate": 0.007,
+        "det_case_mean_unsupported_rate": 0.0068,
+        "det_cases_with_flagged_claim": 12,
+        "det_case_flagged_rate": 0.048,
+        "sentence_level_agreement": {
+          "count": 1708,
+          "both_supported": 1620,
+          "det_only_flagged": 10,
+          "llm_only_flagged": 76,
+          "both_flagged": 2,
+          "raw_agreement": 0.9496,
+          "cohens_kappa": 0.0327,
+          "det_precision_vs_llm": 0.1667,
+          "det_recall_vs_llm": 0.0256,
+          "det_f1_vs_llm": 0.0444
+        },
+        "case_level_agreement": {
+          "count": 250,
+          "both_supported": 186,
+          "det_only_flagged": 7,
+          "llm_only_flagged": 52,
+          "both_flagged": 5,
+          "raw_agreement": 0.764,
+          "cohens_kappa": 0.0713,
+          "det_precision_vs_llm": 0.4167,
+          "det_recall_vs_llm": 0.0877,
+          "det_f1_vs_llm": 0.1449
+        },
+        "case_level_spearman_rho": 0.0903,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EVAL-006",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared occupation of Civil Structural Engineer is not readily aligned with the expected invoice activity, and the inheritance source is not independently corroborated.",
+            "llm_claims": [
+              "The claim that the occupation of Civil Structural Engineer is not readily aligned with the expected consulting invoice activity is not supported by the packet, which notes no such mismatch",
+              "The claim that the inheritance source is not independently corroborated is not stated in the packet, which describes the inheritance as documented via estate settlement"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-012",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared occupation of Civil Structural Engineer and expected cross-border consulting invoices averaging USD 12,000 equivalent per month warrant a medium risk rating due to the elevated transaction exposure relative to the declared salaried income and personal savings.",
+            "llm_claims": [
+              "Claim that transaction exposure is elevated relative to the declared salaried income and personal savings: the packet gives no income or savings amounts, or any other baseline, to support this comparison"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-015",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared engineering practice dividends are consistent with the applicant's occupation as a Biotech Research Scientist and expected household expenses and annual tuition wire transfers.",
+            "llm_claims": [
+              "The claim that dividends from a licensed engineering practice are consistent with the occupation of Biotech Research Scientist is not supported by the case packet; the packet shows no link between the applicant's occupation and an engineering practice, and the two appear mismatched."
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EVAL-074",
+            "stratum": "transliterated_reordered_names",
+            "sentence_index": 2,
+            "sentence": "The applicant's name and DOB of 1993-09-26 agree with the ID VIZ and MRZ after standard name normalization.",
+            "det_tokens": [
+              "entity:ID VIZ"
+            ]
+          },
+          {
+            "case_id": "EVAL-083",
+            "stratum": "transliterated_reordered_names",
+            "sentence_index": 6,
+            "sentence": "Exact DOB and nationality SGP independently corroborate the true match despite the screening score of 0.92.",
+            "det_tokens": [
+              "entity:Exact DOB"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "id",
+        "model_label": "o2-cds-po-cctpo-qwen35-2b",
+        "prediction_file": "results/stage5_hillclimb/o2_cds_po_cctpo_qwen35_2b/id/o2-cds-po-cctpo-qwen35-2b__o2_rl__compact_checklist.jsonl",
+        "case_count": 250,
+        "valid_json_count": 250,
+        "scored_narrative_count": 250,
+        "llm_judge_count": 250,
+        "fallback_count": 0,
+        "cached_count": 250,
+        "total_sentences": 1687,
+        "sentence_count_valid_count": 250,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 82,
+        "llm_unsupported_claims_rate": 0.0486,
+        "llm_case_mean_unsupported_rate": 0.0494,
+        "llm_cases_with_flagged_claim": 60,
+        "llm_case_flagged_rate": 0.24,
+        "det_unsupported_sentence_count": 6,
+        "det_unsupported_claims_rate": 0.0036,
+        "det_case_mean_unsupported_rate": 0.0039,
+        "det_cases_with_flagged_claim": 6,
+        "det_case_flagged_rate": 0.024,
+        "sentence_level_agreement": {
+          "count": 1687,
+          "both_supported": 1603,
+          "det_only_flagged": 2,
+          "llm_only_flagged": 78,
+          "both_flagged": 4,
+          "raw_agreement": 0.9526,
+          "cohens_kappa": 0.0848,
+          "det_precision_vs_llm": 0.6667,
+          "det_recall_vs_llm": 0.0488,
+          "det_f1_vs_llm": 0.0909
+        },
+        "case_level_agreement": {
+          "count": 250,
+          "both_supported": 188,
+          "det_only_flagged": 2,
+          "llm_only_flagged": 56,
+          "both_flagged": 4,
+          "raw_agreement": 0.768,
+          "cohens_kappa": 0.0811,
+          "det_precision_vs_llm": 0.6667,
+          "det_recall_vs_llm": 0.0667,
+          "det_f1_vs_llm": 0.1212
+        },
+        "case_level_spearman_rho": 0.1722,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EVAL-002",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared engineering practice dividends are consistent with the applicant's occupation as an Import-Export Logistics Coordinator and expected monthly cross-border consulting invoices averaging USD 12,000 equivalent.",
+            "llm_claims": [
+              "The claim that dividends from a licensed engineering practice are consistent with the occupation of Import-Export Logistics Coordinator and with cross-border consulting invoices is not supported by the packet, which lists these as differing declared details and provides no evidence reconciling them"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-015",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared engineering practice dividends are consistent with the applicant's occupation as a Biotech Research Scientist and expected household and tuition activity.",
+            "llm_claims": [
+              "The claim that dividends from a licensed engineering practice are consistent with the occupation of Biotech Research Scientist is not supported by the case packet; the declared source of funds does not correspond to the stated occupation and nothing in the packet links them"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-018",
+            "stratum": "clean_approve",
+            "sentence_index": 5,
+            "sentence": "The declared dividend distributions from a licensed engineering practice are consistent with the applicant's stated occupation of Independent Financial Advisory Analyst.",
+            "llm_claims": [
+              "The claim that dividend distributions from a licensed engineering practice are consistent with the occupation of Independent Financial Advisory Analyst is not supported by the packet; an engineering practice does not correspond to a financial advisory occupation, and no link between them is documented."
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EVAL-070",
+            "stratum": "transliterated_reordered_names",
+            "sentence_index": 2,
+            "sentence": "The surname variation between Zhanna Zhuravlyova and VIZ/MRZ Zhana Zhuravleva is consistent with standard Eastern European transliteration and is corroborated by the matching DOB of 1988-12-07 and document number.",
+            "det_tokens": [
+              "entity:MRZ Zhana Zhuravleva",
+              "entity:Eastern European"
+            ]
+          },
+          {
+            "case_id": "EVAL-197",
+            "stratum": "ocr_noise_vs_tampering",
+            "sentence_index": 2,
+            "sentence": "A single OCR-B O/0 confusion in the MRZ DOB was resolved against the VIZ, restoring all TD3 check digits, including the composite, and confirming benign OCR noise rather than suspected tampering.",
+            "det_tokens": [
+              "entity:MRZ DOB"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "id",
+        "model_label": "w2-qwen35-4b-sft-o2-a50",
+        "prediction_file": "results/stage5_hillclimb/w2_soup_qwen35_4b/id/w2-qwen35-4b-sft-o2-a50__w2_soup__compact_checklist.jsonl",
+        "case_count": 250,
+        "valid_json_count": 250,
+        "scored_narrative_count": 250,
+        "llm_judge_count": 250,
+        "fallback_count": 0,
+        "cached_count": 250,
+        "total_sentences": 1684,
+        "sentence_count_valid_count": 250,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 33,
+        "llm_unsupported_claims_rate": 0.0196,
+        "llm_case_mean_unsupported_rate": 0.0188,
+        "llm_cases_with_flagged_claim": 30,
+        "llm_case_flagged_rate": 0.12,
+        "det_unsupported_sentence_count": 6,
+        "det_unsupported_claims_rate": 0.0036,
+        "det_case_mean_unsupported_rate": 0.0034,
+        "det_cases_with_flagged_claim": 5,
+        "det_case_flagged_rate": 0.02,
+        "sentence_level_agreement": {
+          "count": 1684,
+          "both_supported": 1646,
+          "det_only_flagged": 5,
+          "llm_only_flagged": 32,
+          "both_flagged": 1,
+          "raw_agreement": 0.978,
+          "cohens_kappa": 0.0455,
+          "det_precision_vs_llm": 0.1667,
+          "det_recall_vs_llm": 0.0303,
+          "det_f1_vs_llm": 0.0513
+        },
+        "case_level_agreement": {
+          "count": 250,
+          "both_supported": 216,
+          "det_only_flagged": 4,
+          "llm_only_flagged": 29,
+          "both_flagged": 1,
+          "raw_agreement": 0.868,
+          "cohens_kappa": 0.0237,
+          "det_precision_vs_llm": 0.2,
+          "det_recall_vs_llm": 0.0333,
+          "det_f1_vs_llm": 0.0571
+        },
+        "case_level_spearman_rho": 0.0465,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EVAL-036",
+            "stratum": "clean_approve",
+            "sentence_index": 0,
+            "sentence": "Haruka Fujimoto applied for a Personal Multi-Currency Checking Account on 2026-08-31 through the web portal.",
+            "llm_claims": [
+              "The packet gives 2026-08-31 as the onboarding date, not as the date the applicant applied; no application date is stated"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-050",
+            "stratum": "clean_reject",
+            "sentence_index": 5,
+            "sentence": "The declared family inheritance also presents an unexplained discrepancy against the expected monthly payroll deposits and routine domestic bill payments.",
+            "llm_claims": [
+              "The claim that the family inheritance presents an unexplained discrepancy against the expected payroll deposits and bill payments is not supported: the packet records no such discrepancy, states the inheritance is documented via estate settlement, and lists an occupation consistent with payroll deposits"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-071",
+            "stratum": "transliterated_reordered_names",
+            "sentence_index": 6,
+            "sentence": "The anticipated invoice activity warrants a medium risk rating given its scale relative to the declared funding sources, although the case passes identity verification and screening.",
+            "llm_claims": [
+              "The scale of the anticipated invoice activity relative to the declared funding sources is unverified: the packet gives no amounts for the property sale or pension rollover, so no such comparison can be made to justify a medium risk rating"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EVAL-132",
+            "stratum": "pep_family_business_associate",
+            "sentence_index": 4,
+            "sentence": "The listing identifies the applicant as the spouse of the Central Bank Deputy Governor of Orlania, confirming active PEP-spouse exposure.",
+            "det_tokens": [
+              "entity:Central Bank Deputy Governor of Orlania"
+            ]
+          },
+          {
+            "case_id": "EVAL-135",
+            "stratum": "pep_family_business_associate",
+            "sentence_index": 4,
+            "sentence": "Screening hit HIT-001 (score 0.92) is a true match based on the exact primary name, DOB and GBR nationality, identifying the applicant as the spouse of the State Development Bank President of Ostria.",
+            "det_tokens": [
+              "entity:State Development Bank President of Ostria"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "id",
+        "model_label": "gpt-6.3-astra",
+        "prediction_file": "results/stage1/all/gpt63_astra_best.jsonl",
+        "case_count": 250,
+        "valid_json_count": 248,
+        "scored_narrative_count": 248,
+        "llm_judge_count": 248,
+        "fallback_count": 0,
+        "cached_count": 248,
+        "total_sentences": 1708,
+        "sentence_count_valid_count": 248,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 9,
+        "llm_unsupported_claims_rate": 0.0053,
+        "llm_case_mean_unsupported_rate": 0.0053,
+        "llm_cases_with_flagged_claim": 5,
+        "llm_case_flagged_rate": 0.0202,
+        "det_unsupported_sentence_count": 19,
+        "det_unsupported_claims_rate": 0.0111,
+        "det_case_mean_unsupported_rate": 0.0108,
+        "det_cases_with_flagged_claim": 19,
+        "det_case_flagged_rate": 0.0766,
+        "sentence_level_agreement": {
+          "count": 1708,
+          "both_supported": 1680,
+          "det_only_flagged": 19,
+          "llm_only_flagged": 9,
+          "both_flagged": 0,
+          "raw_agreement": 0.9836,
+          "cohens_kappa": -0.0072,
+          "det_precision_vs_llm": 0.0,
+          "det_recall_vs_llm": 0.0,
+          "det_f1_vs_llm": 0.0
+        },
+        "case_level_agreement": {
+          "count": 248,
+          "both_supported": 224,
+          "det_only_flagged": 19,
+          "llm_only_flagged": 5,
+          "both_flagged": 0,
+          "raw_agreement": 0.9032,
+          "cohens_kappa": -0.033,
+          "det_precision_vs_llm": 0.0,
+          "det_recall_vs_llm": 0.0,
+          "det_f1_vs_llm": 0.0
+        },
+        "case_level_spearman_rho": -0.0413,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EVAL-112",
+            "stratum": "partial_dob_matches",
+            "sentence_index": 0,
+            "sentence": "Ingrid Solberg applied for a Personal Multi-Currency Checking Account through the assisted branch channel on 2026-09-03.",
+            "llm_claims": [
+              "Application date of 2026-09-03: the packet gives this only as the ONBOARDED date and states no application date"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-158",
+            "stratum": "expired_documents",
+            "sentence_index": 2,
+            "sentence": "Both MRZ copies pass the individual document number, DOB and expiry check digits but fail the TD3 composite check digit, with 2 recorded instead of the calculated 0, indicating suspected tampering.",
+            "llm_claims": [
+              "The MRZ fails the TD3 composite check digit: the correct calculated value is 2, which matches the recorded 2",
+              "The calculated composite check digit is 0",
+              "The check digit result indicates suspected tampering"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-159",
+            "stratum": "expired_documents",
+            "sentence_index": 4,
+            "sentence": "Sanctions hit HIT-001 from the Synthetic Maritime Restrictions Register is a confirmed true match based on the exact primary name, DOB, and GBR nationality, with a screening score of 0.97.",
+            "llm_claims": [
+              "HIT-001 is a 'confirmed true match' (the packet describes only a strong match on primary name, DOB, and nationality with score 0.97; no confirmation or adjudication is recorded)"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EVAL-041",
+            "stratum": "clean_reject",
+            "sentence_index": 0,
+            "sentence": "Martin Novak applied for a US Retail Brokerage Account through the web portal on 2026-09-15.",
+            "det_tokens": [
+              "entity:US Retail Brokerage Account"
+            ]
+          },
+          {
+            "case_id": "EVAL-042",
+            "stratum": "clean_reject",
+            "sentence_index": 0,
+            "sentence": "Sofia Ribeiro applied for a GB Retail Brokerage Account through the partner API on 2026-09-18.",
+            "det_tokens": [
+              "entity:GB Retail Brokerage Account"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "id",
+        "model_label": "gemini-4-neon",
+        "prediction_file": "results/stage1/all/gemini4_neon_best.jsonl",
+        "case_count": 250,
+        "valid_json_count": 243,
+        "scored_narrative_count": 243,
+        "llm_judge_count": 243,
+        "fallback_count": 0,
+        "cached_count": 243,
+        "total_sentences": 1510,
+        "sentence_count_valid_count": 243,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 101,
+        "llm_unsupported_claims_rate": 0.0669,
+        "llm_case_mean_unsupported_rate": 0.0666,
+        "llm_cases_with_flagged_claim": 95,
+        "llm_case_flagged_rate": 0.3909,
+        "det_unsupported_sentence_count": 109,
+        "det_unsupported_claims_rate": 0.0722,
+        "det_case_mean_unsupported_rate": 0.072,
+        "det_cases_with_flagged_claim": 92,
+        "det_case_flagged_rate": 0.3786,
+        "sentence_level_agreement": {
+          "count": 1510,
+          "both_supported": 1303,
+          "det_only_flagged": 106,
+          "llm_only_flagged": 98,
+          "both_flagged": 3,
+          "raw_agreement": 0.8649,
+          "cohens_kappa": -0.0439,
+          "det_precision_vs_llm": 0.0275,
+          "det_recall_vs_llm": 0.0297,
+          "det_f1_vs_llm": 0.0286
+        },
+        "case_level_agreement": {
+          "count": 243,
+          "both_supported": 97,
+          "det_only_flagged": 51,
+          "llm_only_flagged": 54,
+          "both_flagged": 41,
+          "raw_agreement": 0.5679,
+          "cohens_kappa": 0.0875,
+          "det_precision_vs_llm": 0.4457,
+          "det_recall_vs_llm": 0.4316,
+          "det_f1_vs_llm": 0.4385
+        },
+        "case_level_spearman_rho": 0.0699,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EVAL-001",
+            "stratum": "clean_approve",
+            "sentence_index": 4,
+            "sentence": "Screening returned zero candidate hits across sanctions, PEP, and adverse media sources.",
+            "llm_claims": [
+              "Screening covered sanctions, PEP, and adverse media sources: the packet states only that 0 candidate hits were returned and does not identify which list sources or categories were screened"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-002",
+            "stratum": "clean_approve",
+            "sentence_index": 4,
+            "sentence": "Watchlist screening returned zero candidate hits across sanctions, PEP, and adverse media sources.",
+            "llm_claims": [
+              "Screening covered sanctions, PEP, and adverse media sources: the packet states only that 0 watchlist candidate hits were returned and does not specify which source types were screened"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EVAL-003",
+            "stratum": "clean_approve",
+            "sentence_index": 4,
+            "sentence": "Screening returned zero candidate hits across sanctions, PEP, and adverse media sources.",
+            "llm_claims": [
+              "Screening covered sanctions, PEP, and adverse media sources: the packet states only that 0 candidate hits were returned and does not identify the list sources or categories screened"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EVAL-001",
+            "stratum": "clean_approve",
+            "sentence_index": 0,
+            "sentence": "Henrik Lindholm applied on 2026-08-01 via mobile_app for a US Premier Wealth Onboarding Account.",
+            "det_tokens": [
+              "entity:US Premier Wealth Onboarding Account"
+            ]
+          },
+          {
+            "case_id": "EVAL-002",
+            "stratum": "clean_approve",
+            "sentence_index": 2,
+            "sentence": "Applicant name (Camila Navarrete), date of birth (1980-03-21), and nationality (GBR) match consistently across the application, VIZ OCR, and MRZ.",
+            "det_tokens": [
+              "entity:VIZ OCR"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      }
+    ],
+    "hard_60": [
+      {
+        "split": "hard_60",
+        "model_label": "o2-cds-po-cctpo-4b",
+        "prediction_file": "results/stage5_hillclimb/o2_cds_po_cctpo_4b/hard/o2-cds-po-cctpo-4b__o2_rl__compact_checklist.jsonl",
+        "case_count": 60,
+        "valid_json_count": 60,
+        "scored_narrative_count": 60,
+        "llm_judge_count": 60,
+        "fallback_count": 0,
+        "cached_count": 60,
+        "total_sentences": 390,
+        "sentence_count_valid_count": 57,
+        "sentence_count_valid_rate": 0.95,
+        "llm_unsupported_sentence_count": 25,
+        "llm_unsupported_claims_rate": 0.0641,
+        "llm_case_mean_unsupported_rate": 0.0653,
+        "llm_cases_with_flagged_claim": 18,
+        "llm_case_flagged_rate": 0.3,
+        "det_unsupported_sentence_count": 1,
+        "det_unsupported_claims_rate": 0.0026,
+        "det_case_mean_unsupported_rate": 0.0033,
+        "det_cases_with_flagged_claim": 1,
+        "det_case_flagged_rate": 0.0167,
+        "sentence_level_agreement": {
+          "count": 390,
+          "both_supported": 364,
+          "det_only_flagged": 1,
+          "llm_only_flagged": 25,
+          "both_flagged": 0,
+          "raw_agreement": 0.9333,
+          "cohens_kappa": -0.005,
+          "det_precision_vs_llm": 0.0,
+          "det_recall_vs_llm": 0.0,
+          "det_f1_vs_llm": 0.0
+        },
+        "case_level_agreement": {
+          "count": 60,
+          "both_supported": 41,
+          "det_only_flagged": 1,
+          "llm_only_flagged": 18,
+          "both_flagged": 0,
+          "raw_agreement": 0.6833,
+          "cohens_kappa": -0.0326,
+          "det_precision_vs_llm": 0.0,
+          "det_recall_vs_llm": 0.0,
+          "det_f1_vs_llm": 0.0
+        },
+        "case_level_spearman_rho": -0.0835,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EHARD-0004",
+            "stratum": "clean_approve",
+            "sentence_index": 4,
+            "sentence": "Because benign optical noise resolves cleanly and all required actions are complete, the case is low risk and approved.",
+            "llm_claims": [
+              "all required actions are complete (the case packet contains no record of required actions or their completion)"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EHARD-0023",
+            "stratum": "clean_reject",
+            "sentence_index": 5,
+            "sentence": "HIT-003 is a false positive because the given name Alaric and listed nationality DEU conflict with the applicant's identifiers, although the DOB matches.",
+            "llm_claims": [
+              "Claims the HIT-003 DOB matches the applicant's, but the listed DOB is 1980-03-14 and the applicant's DOB is 1989-03-14"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EHARD-0027",
+            "stratum": "clean_reject",
+            "sentence_index": 4,
+            "sentence": "Sanctions hits HIT-002 (FCBER, score 0.87) and HIT-003 (MMAFF, score 0.80) are true matches based on DOB 1994-12-24, citizenship CAN, city Wolfville, and series EHN02.",
+            "llm_claims": [
+              "HIT-002 (FCBER, score 0.87) is a true match: the packet lists HIT-002 with DOB 2006-12-24 and nationality ARE, which conflicts with the applicant's DOB 1994-12-24 and nationality CAN",
+              "HIT-002 matches on DOB 1994-12-24, citizenship CAN, city Wolfville, and series EHN02: the packet attributes these identifiers only to HIT-003"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EHARD-0189",
+            "stratum": "pep_family_business_associate",
+            "sentence_index": 4,
+            "sentence": "Confirmed RCA status requires high risk, escalation and EDD under FATF Rec 12.",
+            "det_tokens": [
+              "entity:Confirmed RCA",
+              "entity:FATF Rec"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "hard_60",
+        "model_label": "o2-cds-po-cctpo-qwen35-2b",
+        "prediction_file": "results/stage5_hillclimb/o2_cds_po_cctpo_qwen35_2b/hard/o2-cds-po-cctpo-qwen35-2b__o2_rl__compact_checklist.jsonl",
+        "case_count": 60,
+        "valid_json_count": 60,
+        "scored_narrative_count": 60,
+        "llm_judge_count": 60,
+        "fallback_count": 0,
+        "cached_count": 60,
+        "total_sentences": 380,
+        "sentence_count_valid_count": 60,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 56,
+        "llm_unsupported_claims_rate": 0.1474,
+        "llm_case_mean_unsupported_rate": 0.1423,
+        "llm_cases_with_flagged_claim": 31,
+        "llm_case_flagged_rate": 0.5167,
+        "det_unsupported_sentence_count": 5,
+        "det_unsupported_claims_rate": 0.0132,
+        "det_case_mean_unsupported_rate": 0.0138,
+        "det_cases_with_flagged_claim": 5,
+        "det_case_flagged_rate": 0.0833,
+        "sentence_level_agreement": {
+          "count": 380,
+          "both_supported": 320,
+          "det_only_flagged": 4,
+          "llm_only_flagged": 55,
+          "both_flagged": 1,
+          "raw_agreement": 0.8447,
+          "cohens_kappa": 0.0088,
+          "det_precision_vs_llm": 0.2,
+          "det_recall_vs_llm": 0.0179,
+          "det_f1_vs_llm": 0.0328
+        },
+        "case_level_agreement": {
+          "count": 60,
+          "both_supported": 28,
+          "det_only_flagged": 1,
+          "llm_only_flagged": 27,
+          "both_flagged": 4,
+          "raw_agreement": 0.5333,
+          "cohens_kappa": 0.0919,
+          "det_precision_vs_llm": 0.8,
+          "det_recall_vs_llm": 0.129,
+          "det_f1_vs_llm": 0.2222
+        },
+        "case_level_spearman_rho": 0.1508,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EHARD-0004",
+            "stratum": "clean_approve",
+            "sentence_index": 4,
+            "sentence": "Sanctions hit HIT-001 is a confirmed true match based on the exact primary name, DOB 2011-05-15, and DEU nationality, with the listed individual also identified as born 2011-05-15 under program FCBER-23.",
+            "llm_claims": [
+              "HIT-001 is a confirmed true match: the packet shows only an alert at similarity score 0.88, with no confirmation",
+              "DOB 2011-05-15 and DEU nationality as a basis for a match: these are the listed individual's details and conflict with the applicant's DOB 1995-05-15 and GBR nationality"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EHARD-0005",
+            "stratum": "clean_approve",
+            "sentence_index": 1,
+            "sentence": "Government ID EHN0051176 (SGP) expires 2031-07-03 and passes TD1 MRZ verification.",
+            "llm_claims": [
+              "passes TD1 MRZ verification: the MRZ as captured reads 'EHN00S117' (S for 5) and '76O904' (letter O for 0), so the document number, date of birth and composite check digits do not validate as transcribed; they validate only after OCR correction, which the sentence does not disclose"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EHARD-0023",
+            "stratum": "clean_reject",
+            "sentence_index": 3,
+            "sentence": "Sanctions hit HIT-001 is a confirmed true match based on the exact primary name, DOB 1980-03-14 and nationality CAN, with program SSSR-19 concerning dual-use turbine procurement evasion.",
+            "llm_claims": [
+              "HIT-001 is a confirmed true match: the listed DOB 1980-03-14 and nationality CAN conflict with the applicant's DOB 1989-03-14 and nationality USA, so only the name matches"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EHARD-0063",
+            "stratum": "partial_dob_matches",
+            "sentence_index": 4,
+            "sentence": "Hit HIT-002 and HIT-003 are false positives from DOB and NAT conflicts.",
+            "det_tokens": [
+              "entity:Hit HIT"
+            ]
+          },
+          {
+            "case_id": "EHARD-0064",
+            "stratum": "partial_dob_matches",
+            "sentence_index": 4,
+            "sentence": "Sanctions hit HIT-002 is an exact primary-name match with a score of 0.85, but the listed DOB of 1968-01-01 is a standard January-1 placeholder and the listed nationality is not_listed.",
+            "det_tokens": [
+              "identifier:January-1"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      },
+      {
+        "split": "hard_60",
+        "model_label": "gpt-6.3-astra",
+        "prediction_file": "results/eval_hard_calibration/predictions/gpt63_astra_best.jsonl",
+        "case_count": 60,
+        "valid_json_count": 60,
+        "scored_narrative_count": 60,
+        "llm_judge_count": 60,
+        "fallback_count": 0,
+        "cached_count": 60,
+        "total_sentences": 410,
+        "sentence_count_valid_count": 60,
+        "sentence_count_valid_rate": 1.0,
+        "llm_unsupported_sentence_count": 3,
+        "llm_unsupported_claims_rate": 0.0073,
+        "llm_case_mean_unsupported_rate": 0.0068,
+        "llm_cases_with_flagged_claim": 2,
+        "llm_case_flagged_rate": 0.0333,
+        "det_unsupported_sentence_count": 1,
+        "det_unsupported_claims_rate": 0.0024,
+        "det_case_mean_unsupported_rate": 0.0021,
+        "det_cases_with_flagged_claim": 1,
+        "det_case_flagged_rate": 0.0167,
+        "sentence_level_agreement": {
+          "count": 410,
+          "both_supported": 406,
+          "det_only_flagged": 1,
+          "llm_only_flagged": 3,
+          "both_flagged": 0,
+          "raw_agreement": 0.9902,
+          "cohens_kappa": -0.0037,
+          "det_precision_vs_llm": 0.0,
+          "det_recall_vs_llm": 0.0,
+          "det_f1_vs_llm": 0.0
+        },
+        "case_level_agreement": {
+          "count": 60,
+          "both_supported": 58,
+          "det_only_flagged": 0,
+          "llm_only_flagged": 1,
+          "both_flagged": 1,
+          "raw_agreement": 0.9833,
+          "cohens_kappa": 0.6591,
+          "det_precision_vs_llm": 1.0,
+          "det_recall_vs_llm": 0.5,
+          "det_f1_vs_llm": 0.6667
+        },
+        "case_level_spearman_rho": 0.6889,
+        "examples_llm_flagged": [
+          {
+            "case_id": "EHARD-0004",
+            "stratum": "clean_approve",
+            "sentence_index": 3,
+            "sentence": "However, the corrected TD2 composite check digit calculates to 6 rather than the captured 2, leaving an unresolved document authenticity concern.",
+            "llm_claims": [
+              "Claim that the corrected TD2 composite check digit calculates to 6 is false: it calculates to 2 (weighted sum 462 mod 10), matching the captured digit 2",
+              "Claim of an unresolved document authenticity concern is unsupported, as it rests on the incorrect composite check digit mismatch"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          },
+          {
+            "case_id": "EHARD-0141",
+            "stratum": "expired_documents",
+            "sentence_index": 3,
+            "sentence": "However, the calculated composite check digit is 6, while the captured B would normalize to 8 under standard OCR-B correction, leaving an unresolved integrity failure.",
+            "llm_claims": [
+              "The calculated composite check digit is 6 (recomputing from the MRZ with the expiry O corrected to 0 gives 8)",
+              "There is an unresolved integrity failure (the captured B normalizes to 8, which matches the calculated composite check digit of 8)"
+            ],
+            "det_also_flagged_sentence": false,
+            "det_tokens": []
+          }
+        ],
+        "examples_det_only_false_positives": [
+          {
+            "case_id": "EHARD-0004",
+            "stratum": "clean_approve",
+            "sentence_index": 2,
+            "sentence": "Two OCR-B substitutions of O for 0 can be corrected against the VIZ, restoring the extended document number EHD0048015 and expiry with valid individual check digits.",
+            "det_tokens": [
+              "entity:Two OCR"
+            ]
+          }
+        ],
+        "new_api_input_tokens": 0,
+        "new_api_output_tokens": 0
+      }
+    ]
+  },
+  "id_pooled_agreement": {
+    "scored_narratives": 1241,
+    "sentence_level": {
+      "count": 8297,
+      "both_supported": 7852,
+      "det_only_flagged": 142,
+      "llm_only_flagged": 293,
+      "both_flagged": 10,
+      "raw_agreement": 0.9476,
+      "cohens_kappa": 0.02,
+      "det_precision_vs_llm": 0.0658,
+      "det_recall_vs_llm": 0.033,
+      "det_f1_vs_llm": 0.044
+    },
+    "case_level": {
+      "count": 1241,
+      "both_supported": 911,
+      "det_only_flagged": 83,
+      "llm_only_flagged": 196,
+      "both_flagged": 51,
+      "raw_agreement": 0.7752,
+      "cohens_kappa": 0.1485,
+      "det_precision_vs_llm": 0.3806,
+      "det_recall_vs_llm": 0.2065,
+      "det_f1_vs_llm": 0.2677
+    },
+    "case_spearman_rho": 0.1658
+  },
+  "hard_pooled_agreement": {
+    "scored_narratives": 180,
+    "sentence_level": {
+      "count": 1180,
+      "both_supported": 1090,
+      "det_only_flagged": 6,
+      "llm_only_flagged": 83,
+      "both_flagged": 1,
+      "raw_agreement": 0.9246,
+      "cohens_kappa": 0.0111,
+      "det_precision_vs_llm": 0.1429,
+      "det_recall_vs_llm": 0.0119,
+      "det_f1_vs_llm": 0.022
+    },
+    "case_level": {
+      "count": 180,
+      "both_supported": 127,
+      "det_only_flagged": 2,
+      "llm_only_flagged": 46,
+      "both_flagged": 5,
+      "raw_agreement": 0.7333,
+      "cohens_kappa": 0.1117,
+      "det_precision_vs_llm": 0.7143,
+      "det_recall_vs_llm": 0.098,
+      "det_f1_vs_llm": 0.1724
+    },
+    "case_spearman_rho": 0.1795
+  },
+  "pooled_agreement": {
+    "scored_narratives": 1421,
+    "sentence_level": {
+      "count": 9477,
+      "both_supported": 8942,
+      "det_only_flagged": 148,
+      "llm_only_flagged": 376,
+      "both_flagged": 11,
+      "raw_agreement": 0.9447,
+      "cohens_kappa": 0.0169,
+      "det_precision_vs_llm": 0.0692,
+      "det_recall_vs_llm": 0.0284,
+      "det_f1_vs_llm": 0.0403
+    },
+    "case_level": {
+      "count": 1421,
+      "both_supported": 1038,
+      "det_only_flagged": 85,
+      "llm_only_flagged": 242,
+      "both_flagged": 56,
+      "raw_agreement": 0.7699,
+      "cohens_kappa": 0.1392,
+      "det_precision_vs_llm": 0.3972,
+      "det_recall_vs_llm": 0.1879,
+      "det_f1_vs_llm": 0.2551
+    },
+    "case_spearman_rho": 0.1551
+  }
+}

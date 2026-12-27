@@ -1,0 +1,3624 @@
+{
+  "eval_file": "data/train_v2/ood_stress_dev.jsonl",
+  "eval_case_count": 250,
+  "baseline_stage": "baseline",
+  "runs": [
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 0.968,
+        "schema_valid_count": 242,
+        "decision_accuracy": 0.416,
+        "decision_per_class_accuracy": {
+          "approve": 0.5263157894736842,
+          "reject": 0.5769230769230769,
+          "escalate": 0.23300970873786409
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 50,
+            "reject": 26,
+            "escalate": 17,
+            "__invalid__": 2
+          },
+          "reject": {
+            "reject": 30,
+            "escalate": 13,
+            "__invalid__": 4,
+            "approve": 5
+          },
+          "escalate": {
+            "approve": 49,
+            "reject": 28,
+            "escalate": 24,
+            "__invalid__": 2
+          }
+        },
+        "screening_macro_f1": 0.4232323232323232,
+        "screening_hit_accuracy": 0.5654761904761905,
+        "screening_hit_recall": 0.8869047619047619,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 108,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 56,
+            "fp": 36,
+            "fn": 17,
+            "precision": 0.6086956521739131,
+            "recall": 0.7671232876712328,
+            "f1": 0.6787878787878787
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 39,
+            "fp": 18,
+            "fn": 36,
+            "precision": 0.6842105263157895,
+            "recall": 0.52,
+            "f1": 0.5909090909090909
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 0,
+            "fp": 0,
+            "fn": 20,
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.944,
+          "date_of_birth": 0.62,
+          "document_number": 0.912,
+          "expiry": 0.936,
+          "address": 0.84,
+          "macro_mean": 0.8503999999999999,
+          "verified_accuracy": 0.284
+        },
+        "risk_tier_exact": 0.516,
+        "risk_tier_off_by_one": 0.692,
+        "required_actions_recall": 0.7496,
+        "required_actions_precision": 0.3493412698412699,
+        "required_actions_f1": 0.3891453657453658,
+        "non_empty_actions_recall": 0.6090322580645162,
+        "unsupported_claims_rate": 0.1296978629329403,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.836,
+        "total_sentences": 1357,
+        "unsupported_sentences": 176,
+        "adversarial_escalation_rate": 0.15,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.26666666666666666,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.20408163265306123,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.688,
+        "latency_p50_ms": 4485.503,
+        "latency_p95_ms": 7877.253049999991,
+        "mean_cost_usd": 0.0009521200000000001,
+        "cost_per_1k_cases_usd": 0.9521200000000001,
+        "avg_input_tokens": 2543.356,
+        "avg_output_tokens": 563.14,
+        "parameters": "2B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 0.996,
+        "schema_valid_count": 249,
+        "decision_accuracy": 0.708,
+        "decision_per_class_accuracy": {
+          "approve": 0.8526315789473684,
+          "reject": 0.8269230769230769,
+          "escalate": 0.5145631067961165
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 81,
+            "escalate": 14
+          },
+          "reject": {
+            "reject": 43,
+            "escalate": 3,
+            "approve": 6
+          },
+          "escalate": {
+            "approve": 48,
+            "escalate": 53,
+            "__invalid__": 1,
+            "reject": 1
+          }
+        },
+        "screening_macro_f1": 0.7576719576719576,
+        "screening_hit_accuracy": 0.7976190476190477,
+        "screening_hit_recall": 0.9821428571428571,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 3,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 61,
+            "fp": 1,
+            "fn": 12,
+            "precision": 0.9838709677419355,
+            "recall": 0.8356164383561644,
+            "f1": 0.9037037037037038
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 56,
+            "fp": 4,
+            "fn": 19,
+            "precision": 0.9333333333333333,
+            "recall": 0.7466666666666667,
+            "f1": 0.8296296296296296
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 17,
+            "fp": 26,
+            "fn": 3,
+            "precision": 0.3953488372093023,
+            "recall": 0.85,
+            "f1": 0.5396825396825397
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.96,
+          "date_of_birth": 0.984,
+          "document_number": 0.944,
+          "expiry": 0.936,
+          "address": 0.948,
+          "macro_mean": 0.9544,
+          "verified_accuracy": 0.668
+        },
+        "risk_tier_exact": 0.64,
+        "risk_tier_off_by_one": 0.832,
+        "required_actions_recall": 0.7357333333333334,
+        "required_actions_precision": 0.6948,
+        "required_actions_f1": 0.6776883116883117,
+        "non_empty_actions_recall": 0.573763440860215,
+        "unsupported_claims_rate": 0.08003108003108003,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.992,
+        "total_sentences": 1287,
+        "unsupported_sentences": 103,
+        "adversarial_escalation_rate": 0.275,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.4,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.11564625850340136,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.812,
+        "latency_p50_ms": 80.394,
+        "latency_p95_ms": 80.394,
+        "mean_cost_usd": 0.00084543,
+        "cost_per_1k_cases_usd": 0.84543,
+        "avg_input_tokens": 2543.356,
+        "avg_output_tokens": 470.424,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "stage": "baseline",
+      "prompt_mode": "best_prompt",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 0.996,
+        "schema_valid_count": 249,
+        "decision_accuracy": 0.9,
+        "decision_per_class_accuracy": {
+          "approve": 0.8842105263157894,
+          "reject": 0.7692307692307693,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 84,
+            "escalate": 11
+          },
+          "reject": {
+            "reject": 40,
+            "escalate": 11,
+            "__invalid__": 1
+          },
+          "escalate": {
+            "escalate": 101,
+            "reject": 2
+          }
+        },
+        "screening_macro_f1": 0.8780143334471703,
+        "screening_hit_accuracy": 0.9107142857142857,
+        "screening_hit_recall": 0.9940476190476191,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 66,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.9041095890410958,
+            "f1": 0.949640287769784
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 67,
+            "fp": 0,
+            "fn": 8,
+            "precision": 1.0,
+            "recall": 0.8933333333333333,
+            "f1": 0.9436619718309859
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 14,
+            "fn": 0,
+            "precision": 0.5882352941176471,
+            "recall": 1.0,
+            "f1": 0.7407407407407407
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.992,
+          "date_of_birth": 0.984,
+          "document_number": 0.956,
+          "expiry": 0.972,
+          "address": 0.992,
+          "macro_mean": 0.9792,
+          "verified_accuracy": 0.976
+        },
+        "risk_tier_exact": 0.924,
+        "risk_tier_off_by_one": 0.956,
+        "required_actions_recall": 0.984,
+        "required_actions_precision": 0.9152666666666667,
+        "required_actions_f1": 0.9177523809523809,
+        "non_empty_actions_recall": 0.9741935483870968,
+        "unsupported_claims_rate": 0.009501187648456057,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1684,
+        "unsupported_sentences": 16,
+        "adversarial_escalation_rate": 0.95,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.8666666666666667,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.14965986394557823,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.996,
+        "latency_p50_ms": 11204.2,
+        "latency_p95_ms": 13797.546999999999,
+        "mean_cost_usd": 0.09083276800000001,
+        "cost_per_1k_cases_usd": 90.832768,
+        "avg_input_tokens": 7586.316,
+        "avg_output_tokens": 753.556,
+        "parameters": "Prop."
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage3_master_sft_v1v2_4b",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.884,
+        "decision_per_class_accuracy": {
+          "approve": 0.8947368421052632,
+          "reject": 0.9038461538461539,
+          "escalate": 0.8640776699029126
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 85,
+            "escalate": 9,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 47,
+            "approve": 3,
+            "escalate": 2
+          },
+          "escalate": {
+            "approve": 12,
+            "escalate": 89,
+            "reject": 2
+          }
+        },
+        "screening_macro_f1": 0.9342987183301926,
+        "screening_hit_accuracy": 0.9583333333333334,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 71,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9861111111111112,
+            "recall": 0.9726027397260274,
+            "f1": 0.9793103448275863
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 72,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.972972972972973,
+            "recall": 0.96,
+            "f1": 0.9664429530201343
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 18,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 1.0,
+          "document_number": 0.964,
+          "expiry": 0.976,
+          "address": 0.956,
+          "macro_mean": 0.9751999999999998,
+          "verified_accuracy": 0.912
+        },
+        "risk_tier_exact": 0.864,
+        "risk_tier_off_by_one": 0.94,
+        "required_actions_recall": 0.9193333333333332,
+        "required_actions_precision": 0.8372666666666666,
+        "required_actions_f1": 0.8436554112554112,
+        "non_empty_actions_recall": 0.8698924731182797,
+        "unsupported_claims_rate": 0.013545347467608953,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1698,
+        "unsupported_sentences": 23,
+        "adversarial_escalation_rate": 0.8,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.9333333333333333,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.07482993197278912,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.968,
+        "latency_p50_ms": 1013.577,
+        "latency_p95_ms": 1013.577,
+        "mean_cost_usd": 0.00041957000000000013,
+        "cost_per_1k_cases_usd": 0.4195700000000001,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 773.7,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage3_master_sft_v1v2_8b",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.912,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 0.9038461538461539,
+          "escalate": 0.8932038834951457
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 6
+          },
+          "reject": {
+            "reject": 47,
+            "approve": 5
+          },
+          "escalate": {
+            "escalate": 92,
+            "approve": 10,
+            "reject": 1
+          }
+        },
+        "screening_macro_f1": 0.9896327822338625,
+        "screening_hit_accuracy": 0.9940476190476191,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 74,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1": 0.9932885906040269
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1": 0.975609756097561
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.984,
+          "address": 0.98,
+          "macro_mean": 0.9823999999999999,
+          "verified_accuracy": 0.932
+        },
+        "risk_tier_exact": 0.924,
+        "risk_tier_off_by_one": 0.952,
+        "required_actions_recall": 0.928,
+        "required_actions_precision": 0.8699333333333332,
+        "required_actions_f1": 0.8750857142857141,
+        "non_empty_actions_recall": 0.8838709677419355,
+        "unsupported_claims_rate": 0.004142011834319527,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1690,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 0.825,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.9333333333333333,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.04081632653061224,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 2588.255,
+        "latency_p95_ms": 2588.255,
+        "mean_cost_usd": 0.0009026499999999997,
+        "cost_per_1k_cases_usd": 0.9026499999999997,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 775.144,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage4_finale_eaor_dpo_ug",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.92,
+        "decision_per_class_accuracy": {
+          "approve": 0.9473684210526315,
+          "reject": 0.9038461538461539,
+          "escalate": 0.9029126213592233
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 90,
+            "escalate": 5
+          },
+          "reject": {
+            "reject": 47,
+            "approve": 5
+          },
+          "escalate": {
+            "escalate": 93,
+            "approve": 9,
+            "reject": 1
+          }
+        },
+        "screening_macro_f1": 0.9796224796224795,
+        "screening_hit_accuracy": 0.9880952380952381,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 73,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9733333333333334,
+            "f1": 0.9864864864864865
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 0.996,
+          "document_number": 0.968,
+          "expiry": 0.984,
+          "address": 0.98,
+          "macro_mean": 0.9815999999999999,
+          "verified_accuracy": 0.932
+        },
+        "risk_tier_exact": 0.92,
+        "risk_tier_off_by_one": 0.952,
+        "required_actions_recall": 0.9313333333333332,
+        "required_actions_precision": 0.8923333333333333,
+        "required_actions_f1": 0.8939030303030303,
+        "non_empty_actions_recall": 0.8892473118279569,
+        "unsupported_claims_rate": 0.006432748538011696,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1710,
+        "unsupported_sentences": 11,
+        "adversarial_escalation_rate": 0.85,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.9333333333333333,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 117.303,
+        "latency_p95_ms": 117.303,
+        "mean_cost_usd": 0.0005296199999999999,
+        "cost_per_1k_cases_usd": 0.5296199999999999,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 781.4,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.844,
+        "decision_per_class_accuracy": {
+          "approve": 0.8736842105263158,
+          "reject": 0.8653846153846154,
+          "escalate": 0.8058252427184466
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 83,
+            "escalate": 11,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 45,
+            "escalate": 4,
+            "approve": 3
+          },
+          "escalate": {
+            "escalate": 83,
+            "approve": 16,
+            "reject": 4
+          }
+        },
+        "screening_macro_f1": 0.8767290910148052,
+        "screening_hit_accuracy": 0.9166666666666666,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 68,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.9577464788732394,
+            "recall": 0.9315068493150684,
+            "f1": 0.9444444444444444
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 68,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1.0,
+            "recall": 0.9066666666666666,
+            "f1": 0.9510489510489509
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 18,
+            "fp": 11,
+            "fn": 2,
+            "precision": 0.6206896551724138,
+            "recall": 0.9,
+            "f1": 0.7346938775510204
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.976,
+          "date_of_birth": 0.996,
+          "document_number": 0.952,
+          "expiry": 0.984,
+          "address": 0.964,
+          "macro_mean": 0.9743999999999999,
+          "verified_accuracy": 0.904
+        },
+        "risk_tier_exact": 0.836,
+        "risk_tier_off_by_one": 0.912,
+        "required_actions_recall": 0.8886666666666666,
+        "required_actions_precision": 0.8459333333333333,
+        "required_actions_f1": 0.8362251082251082,
+        "non_empty_actions_recall": 0.8204301075268816,
+        "unsupported_claims_rate": 0.004744958481613286,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1686,
+        "unsupported_sentences": 8,
+        "adversarial_escalation_rate": 0.65,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.7333333333333333,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.10204081632653061,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.936,
+        "latency_p50_ms": 67.223,
+        "latency_p95_ms": 67.223,
+        "mean_cost_usd": 0.00042895,
+        "cost_per_1k_cases_usd": 0.42895,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 750.204,
+        "parameters": "1.7B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.9,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 0.9038461538461539,
+          "escalate": 0.8640776699029126
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 47,
+            "approve": 4,
+            "escalate": 1
+          },
+          "escalate": {
+            "approve": 12,
+            "escalate": 89,
+            "reject": 2
+          }
+        },
+        "screening_macro_f1": 0.9342987183301926,
+        "screening_hit_accuracy": 0.9583333333333334,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 71,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.9861111111111112,
+            "recall": 0.9726027397260274,
+            "f1": 0.9793103448275863
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 72,
+            "fp": 2,
+            "fn": 3,
+            "precision": 0.972972972972973,
+            "recall": 0.96,
+            "f1": 0.9664429530201343
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 18,
+            "fp": 4,
+            "fn": 2,
+            "precision": 0.8181818181818182,
+            "recall": 0.9,
+            "f1": 0.8571428571428572
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.984,
+          "address": 0.976,
+          "macro_mean": 0.9815999999999999,
+          "verified_accuracy": 0.932
+        },
+        "risk_tier_exact": 0.876,
+        "risk_tier_off_by_one": 0.936,
+        "required_actions_recall": 0.9153333333333332,
+        "required_actions_precision": 0.892,
+        "required_actions_f1": 0.8863030303030303,
+        "non_empty_actions_recall": 0.8634408602150536,
+        "unsupported_claims_rate": 0.014209591474245116,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1689,
+        "unsupported_sentences": 24,
+        "adversarial_escalation_rate": 0.8,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 0.9333333333333333,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.04081632653061224,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.972,
+        "latency_p50_ms": 104.073,
+        "latency_p95_ms": 104.073,
+        "mean_cost_usd": 0.00046667999999999997,
+        "cost_per_1k_cases_usd": 0.46668,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 768.604,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "ext_rl_v2__ext-rl-finale-8b-ckpt200",
+      "prompt_mode": "compact_rubric",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.94,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 0.9038461538461539,
+          "escalate": 0.9223300970873787
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 2
+          },
+          "reject": {
+            "reject": 47,
+            "approve": 5
+          },
+          "escalate": {
+            "escalate": 95,
+            "approve": 8
+          }
+        },
+        "screening_macro_f1": 0.9896327822338625,
+        "screening_hit_accuracy": 0.9940476190476191,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 74,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9866666666666667,
+            "f1": 0.9932885906040269
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 1,
+            "fn": 0,
+            "precision": 0.9523809523809523,
+            "recall": 1.0,
+            "f1": 0.975609756097561
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.992,
+          "address": 0.98,
+          "macro_mean": 0.984,
+          "verified_accuracy": 0.936
+        },
+        "risk_tier_exact": 0.932,
+        "risk_tier_off_by_one": 0.952,
+        "required_actions_recall": 0.936,
+        "required_actions_precision": 0.9066666666666666,
+        "required_actions_f1": 0.9093333333333332,
+        "non_empty_actions_recall": 0.896774193548387,
+        "unsupported_claims_rate": 0.005229517722254503,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1721,
+        "unsupported_sentences": 9,
+        "adversarial_escalation_rate": 0.85,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.013605442176870748,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.972,
+        "latency_p50_ms": 6917.2105,
+        "latency_p95_ms": 8520.6672,
+        "mean_cost_usd": 0.0007861099999999998,
+        "cost_per_1k_cases_usd": 0.7861099999999998,
+        "avg_input_tokens": 2523.768,
+        "avg_output_tokens": 788.208,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "wave1_sft__qwen3-1.7b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.912,
+        "decision_per_class_accuracy": {
+          "approve": 0.9052631578947369,
+          "reject": 0.9807692307692307,
+          "escalate": 0.883495145631068
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 86,
+            "escalate": 5,
+            "reject": 4
+          },
+          "reject": {
+            "reject": 51,
+            "approve": 1
+          },
+          "escalate": {
+            "escalate": 91,
+            "approve": 12
+          }
+        },
+        "screening_macro_f1": 0.9773236290477669,
+        "screening_hit_accuracy": 0.9821428571428571,
+        "screening_hit_recall": 0.9940476190476191,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 72,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9863013698630136,
+            "f1": 0.993103448275862
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 73,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9733333333333334,
+            "f1": 0.9864864864864865
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.984,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.952,
+          "macro_mean": 0.9800000000000001,
+          "verified_accuracy": 0.876
+        },
+        "risk_tier_exact": 0.88,
+        "risk_tier_off_by_one": 0.964,
+        "required_actions_recall": 0.944,
+        "required_actions_precision": 0.8922666666666667,
+        "required_actions_f1": 0.892152380952381,
+        "non_empty_actions_recall": 0.9096774193548387,
+        "unsupported_claims_rate": 0.0044728434504792336,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.988,
+        "total_sentences": 1565,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 0.975,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.936,
+        "latency_p50_ms": 12254.91,
+        "latency_p95_ms": 15378.2241,
+        "mean_cost_usd": 0.00092499,
+        "cost_per_1k_cases_usd": 0.92499,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1061.028,
+        "parameters": "1.7B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "wave1_sft__qwen3-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.972,
+        "decision_per_class_accuracy": {
+          "approve": 0.9473684210526315,
+          "reject": 1.0,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 90,
+            "escalate": 4,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 101,
+            "reject": 2
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.992,
+          "document_number": 0.976,
+          "expiry": 0.996,
+          "address": 0.996,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.964
+        },
+        "risk_tier_exact": 0.972,
+        "risk_tier_off_by_one": 0.98,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.9602666666666666,
+        "required_actions_f1": 0.9561523809523809,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.0019342359767891683,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1551,
+        "unsupported_sentences": 3,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.027210884353741496,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.984,
+        "latency_p50_ms": 13780.062,
+        "latency_p95_ms": 17065.09415,
+        "mean_cost_usd": 0.00102698,
+        "cost_per_1k_cases_usd": 1.02698,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1001.656,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "wave1_sft__qwen3-8b-wave1-sft-greedy",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.96,
+        "decision_per_class_accuracy": {
+          "approve": 0.9263157894736842,
+          "reject": 0.9807692307692307,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 88,
+            "escalate": 6,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 51,
+            "escalate": 1
+          },
+          "escalate": {
+            "escalate": 101,
+            "approve": 2
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.964,
+          "expiry": 0.996,
+          "address": 0.992,
+          "macro_mean": 0.9896,
+          "verified_accuracy": 0.968
+        },
+        "risk_tier_exact": 0.964,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.986,
+        "required_actions_precision": 0.9522666666666667,
+        "required_actions_f1": 0.9500571428571428,
+        "non_empty_actions_recall": 0.9774193548387097,
+        "unsupported_claims_rate": 0.0032404406999351912,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1543,
+        "unsupported_sentences": 5,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.047619047619047616,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 15599.639,
+        "latency_p95_ms": 20663.866749999997,
+        "mean_cost_usd": 0.0011323399999999997,
+        "cost_per_1k_cases_usd": 1.1323399999999997,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1004.624,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "wave1_sft__qwen3.5-2b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.928,
+        "decision_per_class_accuracy": {
+          "approve": 0.8421052631578947,
+          "reject": 1.0,
+          "escalate": 0.970873786407767
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 80,
+            "escalate": 10,
+            "reject": 5
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 100,
+            "approve": 3
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 0.996,
+          "document_number": 0.944,
+          "expiry": 1.0,
+          "address": 0.984,
+          "macro_mean": 0.9808,
+          "verified_accuracy": 0.916
+        },
+        "risk_tier_exact": 0.924,
+        "risk_tier_off_by_one": 0.94,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.8973333333333333,
+        "required_actions_f1": 0.8997333333333334,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.00510204081632653,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1568,
+        "unsupported_sentences": 8,
+        "adversarial_escalation_rate": 0.95,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.06802721088435375,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.98,
+        "latency_p50_ms": 12480.4025,
+        "latency_p95_ms": 16252.5606,
+        "mean_cost_usd": 0.00125108,
+        "cost_per_1k_cases_usd": 1.25108,
+        "avg_input_tokens": 2388.356,
+        "avg_output_tokens": 1020.324,
+        "parameters": "2B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "wave1_sft__qwen3.5-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.976,
+        "decision_per_class_accuracy": {
+          "approve": 0.968421052631579,
+          "reject": 1.0,
+          "escalate": 0.970873786407767
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 92,
+            "escalate": 2,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 100,
+            "approve": 3
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.972,
+          "expiry": 1.0,
+          "address": 1.0,
+          "macro_mean": 0.9928000000000001,
+          "verified_accuracy": 0.968
+        },
+        "risk_tier_exact": 0.968,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.9446666666666667,
+        "required_actions_f1": 0.9477333333333333,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.003663003663003663,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1638,
+        "unsupported_sentences": 6,
+        "adversarial_escalation_rate": 0.925,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.013605442176870748,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 16423.0315,
+        "latency_p95_ms": 20000.192049999998,
+        "mean_cost_usd": 0.00140493,
+        "cost_per_1k_cases_usd": 1.40493,
+        "avg_input_tokens": 2388.356,
+        "avg_output_tokens": 1061.96,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl__o2-cds-po-cctpo-1.7b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.94,
+        "decision_per_class_accuracy": {
+          "approve": 0.9052631578947369,
+          "reject": 1.0,
+          "escalate": 0.941747572815534
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 86,
+            "escalate": 3,
+            "reject": 6
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 97,
+            "approve": 6
+          }
+        },
+        "screening_macro_f1": 0.9720254737496118,
+        "screening_hit_accuracy": 0.9702380952380952,
+        "screening_hit_recall": 0.9821428571428571,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 72,
+            "fp": 0,
+            "fn": 1,
+            "precision": 1.0,
+            "recall": 0.9863013698630136,
+            "f1": 0.993103448275862
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 72,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.9863013698630136,
+            "recall": 0.96,
+            "f1": 0.9729729729729729
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 19,
+            "fp": 1,
+            "fn": 1,
+            "precision": 0.95,
+            "recall": 0.95,
+            "f1": 0.9500000000000001
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.976,
+          "date_of_birth": 1.0,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 0.988,
+          "macro_mean": 0.9879999999999999,
+          "verified_accuracy": 0.904
+        },
+        "risk_tier_exact": 0.924,
+        "risk_tier_off_by_one": 0.956,
+        "required_actions_recall": 0.964,
+        "required_actions_precision": 0.929,
+        "required_actions_f1": 0.9249333333333333,
+        "non_empty_actions_recall": 0.9419354838709677,
+        "unsupported_claims_rate": 0.004441624365482234,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1576,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 0.925,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.02040816326530612,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.936,
+        "latency_p50_ms": 12126.269,
+        "latency_p95_ms": 14656.4422,
+        "mean_cost_usd": 0.0009330799999999999,
+        "cost_per_1k_cases_usd": 0.9330799999999999,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1070.64,
+        "parameters": "1.7B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-4b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.984,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 1.0,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 1,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 101,
+            "approve": 2
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 1.0,
+          "macro_mean": 0.9936,
+          "verified_accuracy": 0.968
+        },
+        "risk_tier_exact": 0.976,
+        "risk_tier_off_by_one": 0.984,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.9738666666666667,
+        "required_actions_f1": 0.9691047619047619,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.0012861736334405145,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1555,
+        "unsupported_sentences": 2,
+        "adversarial_escalation_rate": 0.95,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.006802721088435374,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 15601.507,
+        "latency_p95_ms": 19400.203700000002,
+        "mean_cost_usd": 0.00113522,
+        "cost_per_1k_cases_usd": 1.13522,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1016.476,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl__o2-cds-po-cctpo-8b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.976,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 1.0,
+          "escalate": 1.0
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 103
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.996,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.976
+        },
+        "risk_tier_exact": 0.972,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.99,
+        "required_actions_precision": 0.9637333333333333,
+        "required_actions_f1": 0.9599619047619048,
+        "non_empty_actions_recall": 0.9838709677419355,
+        "unsupported_claims_rate": 0.004545454545454545,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1540,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 15321.939999999999,
+        "latency_p95_ms": 19153.8773,
+        "mean_cost_usd": 0.00113472,
+        "cost_per_1k_cases_usd": 1.1347200000000002,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1008.888,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-2b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.924,
+        "decision_per_class_accuracy": {
+          "approve": 0.8526315789473684,
+          "reject": 1.0,
+          "escalate": 0.9514563106796117
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 81,
+            "escalate": 8,
+            "reject": 6
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 98,
+            "approve": 5
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.976,
+          "date_of_birth": 0.996,
+          "document_number": 0.948,
+          "expiry": 1.0,
+          "address": 0.988,
+          "macro_mean": 0.9815999999999999,
+          "verified_accuracy": 0.932
+        },
+        "risk_tier_exact": 0.932,
+        "risk_tier_off_by_one": 0.94,
+        "required_actions_recall": 0.97,
+        "required_actions_precision": 0.9266666666666666,
+        "required_actions_f1": 0.9218666666666667,
+        "non_empty_actions_recall": 0.9516129032258065,
+        "unsupported_claims_rate": 0.006228373702422145,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1445,
+        "unsupported_sentences": 9,
+        "adversarial_escalation_rate": 0.9,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.05442176870748299,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.984,
+        "latency_p50_ms": 11941.978,
+        "latency_p95_ms": 15571.532899999998,
+        "mean_cost_usd": 0.0011988499999999998,
+        "cost_per_1k_cases_usd": 1.1988499999999997,
+        "avg_input_tokens": 2388.356,
+        "avg_output_tokens": 954.668,
+        "parameters": "2B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-4b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.972,
+        "decision_per_class_accuracy": {
+          "approve": 0.968421052631579,
+          "reject": 1.0,
+          "escalate": 0.9611650485436893
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 92,
+            "escalate": 2,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 99,
+            "approve": 4
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 1,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.964,
+          "expiry": 1.0,
+          "address": 1.0,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.972
+        },
+        "risk_tier_exact": 0.964,
+        "risk_tier_off_by_one": 0.972,
+        "required_actions_recall": 0.974,
+        "required_actions_precision": 0.9606666666666667,
+        "required_actions_f1": 0.9578666666666666,
+        "non_empty_actions_recall": 0.9580645161290322,
+        "unsupported_claims_rate": 0.003238341968911917,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1544,
+        "unsupported_sentences": 5,
+        "adversarial_escalation_rate": 0.9,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.013605442176870748,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.984,
+        "latency_p50_ms": 14845.6415,
+        "latency_p95_ms": 19746.506149999997,
+        "mean_cost_usd": 0.00135746,
+        "cost_per_1k_cases_usd": 1.35746,
+        "avg_input_tokens": 2388.356,
+        "avg_output_tokens": 1001.188,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl_swa__o2-1.7b-swa",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.948,
+        "decision_per_class_accuracy": {
+          "approve": 0.9263157894736842,
+          "reject": 1.0,
+          "escalate": 0.941747572815534
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 88,
+            "escalate": 2,
+            "reject": 5
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 97,
+            "approve": 6
+          }
+        },
+        "screening_macro_f1": 0.9680031016237912,
+        "screening_hit_accuracy": 0.9583333333333334,
+        "screening_hit_recall": 0.9702380952380952,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 71,
+            "fp": 0,
+            "fn": 2,
+            "precision": 1.0,
+            "recall": 0.9726027397260274,
+            "f1": 0.9861111111111112
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 70,
+            "fp": 0,
+            "fn": 5,
+            "precision": 1.0,
+            "recall": 0.9333333333333333,
+            "f1": 0.9655172413793104
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 2,
+            "fn": 0,
+            "precision": 0.9090909090909091,
+            "recall": 1.0,
+            "f1": 0.9523809523809523
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.98,
+          "date_of_birth": 1.0,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 0.984,
+          "macro_mean": 0.9879999999999999,
+          "verified_accuracy": 0.932
+        },
+        "risk_tier_exact": 0.932,
+        "risk_tier_off_by_one": 0.964,
+        "required_actions_recall": 0.966,
+        "required_actions_precision": 0.9352666666666667,
+        "required_actions_f1": 0.9324190476190476,
+        "non_empty_actions_recall": 0.9451612903225807,
+        "unsupported_claims_rate": 0.006349206349206349,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.996,
+        "total_sentences": 1575,
+        "unsupported_sentences": 10,
+        "adversarial_escalation_rate": 0.925,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.013605442176870748,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.952,
+        "latency_p50_ms": 12488.1855,
+        "latency_p95_ms": 15281.51765,
+        "mean_cost_usd": 0.0009794999999999997,
+        "cost_per_1k_cases_usd": 0.9794999999999997,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1074.204,
+        "parameters": "1.7B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl_swa__o2-4b-swa",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.984,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 1.0,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 1,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 101,
+            "approve": 2
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 1.0,
+          "macro_mean": 0.9936,
+          "verified_accuracy": 0.968
+        },
+        "risk_tier_exact": 0.976,
+        "risk_tier_off_by_one": 0.984,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.9738666666666667,
+        "required_actions_f1": 0.9691047619047619,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.004481434058898848,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1562,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 0.95,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.006802721088435374,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 14237.1865,
+        "latency_p95_ms": 17403.273699999998,
+        "mean_cost_usd": 0.0010658699999999998,
+        "cost_per_1k_cases_usd": 1.0658699999999999,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1016.444,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl_swa__o2-8b-swa",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.976,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 1.0,
+          "escalate": 1.0
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 103
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.996,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.976
+        },
+        "risk_tier_exact": 0.972,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.99,
+        "required_actions_precision": 0.9633333333333334,
+        "required_actions_f1": 0.9595809523809523,
+        "non_empty_actions_recall": 0.9838709677419355,
+        "unsupported_claims_rate": 0.003908794788273616,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1535,
+        "unsupported_sentences": 6,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 15814.3,
+        "latency_p95_ms": 19845.83075,
+        "mean_cost_usd": 0.0011558700000000002,
+        "cost_per_1k_cases_usd": 1.1558700000000002,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1008.588,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-4b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.988,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 1.0,
+          "escalate": 0.9902912621359223
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 1,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 102,
+            "approve": 1
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.992,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 1.0,
+          "macro_mean": 0.9928000000000001,
+          "verified_accuracy": 0.972
+        },
+        "risk_tier_exact": 0.98,
+        "risk_tier_off_by_one": 0.988,
+        "required_actions_recall": 0.982,
+        "required_actions_precision": 0.9778666666666667,
+        "required_actions_f1": 0.9731047619047618,
+        "non_empty_actions_recall": 0.9709677419354839,
+        "unsupported_claims_rate": 0.004484304932735426,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1561,
+        "unsupported_sentences": 7,
+        "adversarial_escalation_rate": 0.975,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.006802721088435374,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.98,
+        "latency_p50_ms": 14089.424500000001,
+        "latency_p95_ms": 17194.87375,
+        "mean_cost_usd": 0.00105243,
+        "cost_per_1k_cases_usd": 1.05243,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1018.416,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-8b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.976,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 1.0,
+          "escalate": 1.0
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 103
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.996,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.976
+        },
+        "risk_tier_exact": 0.972,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.99,
+        "required_actions_precision": 0.9637333333333333,
+        "required_actions_f1": 0.9599619047619048,
+        "non_empty_actions_recall": 0.9838709677419355,
+        "unsupported_claims_rate": 0.00390625,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1536,
+        "unsupported_sentences": 6,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 15823.3545,
+        "latency_p95_ms": 19944.3297,
+        "mean_cost_usd": 0.0011656100000000003,
+        "cost_per_1k_cases_usd": 1.1656100000000003,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1008.74,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_o2p2__w2-o2p2-4b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.988,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 1.0,
+          "escalate": 0.9902912621359223
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 1,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 102,
+            "approve": 1
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.992,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 1.0,
+          "macro_mean": 0.9928000000000001,
+          "verified_accuracy": 0.972
+        },
+        "risk_tier_exact": 0.98,
+        "risk_tier_off_by_one": 0.988,
+        "required_actions_recall": 0.982,
+        "required_actions_precision": 0.9778666666666667,
+        "required_actions_f1": 0.9731047619047618,
+        "non_empty_actions_recall": 0.9709677419354839,
+        "unsupported_claims_rate": 0.005115089514066497,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1564,
+        "unsupported_sentences": 8,
+        "adversarial_escalation_rate": 0.975,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.006802721088435374,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.98,
+        "latency_p50_ms": 14278.3265,
+        "latency_p95_ms": 17651.39825,
+        "mean_cost_usd": 0.00109462,
+        "cost_per_1k_cases_usd": 1.09462,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1019.436,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_o2p2__w2-o2p2-8b",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.976,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 1.0,
+          "escalate": 1.0
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 103
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.996,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.976
+        },
+        "risk_tier_exact": 0.972,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.99,
+        "required_actions_precision": 0.9633333333333334,
+        "required_actions_f1": 0.9595809523809523,
+        "non_empty_actions_recall": 0.9838709677419355,
+        "unsupported_claims_rate": 0.00390625,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1536,
+        "unsupported_sentences": 6,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 15131.0975,
+        "latency_p95_ms": 19391.095550000002,
+        "mean_cost_usd": 0.0011405199999999997,
+        "cost_per_1k_cases_usd": 1.1405199999999998,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1009.58,
+        "parameters": "8B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "w2_soup__w2-qwen35-4b-sft-o2-a50",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.972,
+        "decision_per_class_accuracy": {
+          "approve": 0.968421052631579,
+          "reject": 1.0,
+          "escalate": 0.9611650485436893
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 92,
+            "escalate": 2,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 99,
+            "approve": 4
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 1,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.964,
+          "expiry": 1.0,
+          "address": 1.0,
+          "macro_mean": 0.9911999999999999,
+          "verified_accuracy": 0.972
+        },
+        "risk_tier_exact": 0.964,
+        "risk_tier_off_by_one": 0.972,
+        "required_actions_recall": 0.974,
+        "required_actions_precision": 0.9486666666666667,
+        "required_actions_f1": 0.9490666666666666,
+        "non_empty_actions_recall": 0.9580645161290322,
+        "unsupported_claims_rate": 0.0018656716417910447,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 0.992,
+        "total_sentences": 1608,
+        "unsupported_sentences": 3,
+        "adversarial_escalation_rate": 0.9,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.013605442176870748,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 14841.449,
+        "latency_p95_ms": 18789.7375,
+        "mean_cost_usd": 0.0012816600000000002,
+        "cost_per_1k_cases_usd": 1.2816600000000002,
+        "avg_input_tokens": 2388.356,
+        "avg_output_tokens": 1035.58,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_soup__w2-soup-4b-a50",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.984,
+        "decision_per_class_accuracy": {
+          "approve": 0.9789473684210527,
+          "reject": 1.0,
+          "escalate": 0.9805825242718447
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 93,
+            "escalate": 1,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 101,
+            "approve": 2
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 0.996,
+          "document_number": 0.98,
+          "expiry": 0.996,
+          "address": 1.0,
+          "macro_mean": 0.9936,
+          "verified_accuracy": 0.968
+        },
+        "risk_tier_exact": 0.976,
+        "risk_tier_off_by_one": 0.984,
+        "required_actions_recall": 0.978,
+        "required_actions_precision": 0.9738666666666667,
+        "required_actions_f1": 0.9691047619047619,
+        "non_empty_actions_recall": 0.964516129032258,
+        "unsupported_claims_rate": 0.003207184092366902,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1559,
+        "unsupported_sentences": 5,
+        "adversarial_escalation_rate": 0.95,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.006802721088435374,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 0.976,
+        "latency_p50_ms": 15375.269,
+        "latency_p95_ms": 19255.88765,
+        "mean_cost_usd": 0.00117713,
+        "cost_per_1k_cases_usd": 1.17713,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1014.108,
+        "parameters": "4B"
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_soup__w2-soup-8b-a50",
+      "prompt_mode": "compact_checklist",
+      "metrics": {
+        "case_count": 250,
+        "prediction_count": 250,
+        "schema_validity": 1.0,
+        "schema_valid_count": 250,
+        "decision_accuracy": 0.972,
+        "decision_per_class_accuracy": {
+          "approve": 0.9368421052631579,
+          "reject": 1.0,
+          "escalate": 0.9902912621359223
+        },
+        "decision_confusion_matrix": {
+          "approve": {
+            "approve": 89,
+            "escalate": 5,
+            "reject": 1
+          },
+          "reject": {
+            "reject": 52
+          },
+          "escalate": {
+            "escalate": 102,
+            "approve": 1
+          }
+        },
+        "screening_macro_f1": 1.0,
+        "screening_hit_accuracy": 1.0,
+        "screening_hit_recall": 1.0,
+        "screening_total_gt_hits": 168,
+        "screening_spurious_hits": 0,
+        "screening_classes_with_support": [
+          "true_match",
+          "false_positive",
+          "needs_review"
+        ],
+        "screening_per_class": {
+          "true_match": {
+            "support": 73,
+            "tp": 73,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "false_positive": {
+            "support": 75,
+            "tp": 75,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "needs_review": {
+            "support": 20,
+            "tp": 20,
+            "fp": 0,
+            "fn": 0,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        },
+        "field_findings_accuracy": {
+          "name": 0.996,
+          "date_of_birth": 1.0,
+          "document_number": 0.968,
+          "expiry": 0.996,
+          "address": 0.992,
+          "macro_mean": 0.9904,
+          "verified_accuracy": 0.972
+        },
+        "risk_tier_exact": 0.968,
+        "risk_tier_off_by_one": 0.976,
+        "required_actions_recall": 0.986,
+        "required_actions_precision": 0.9593333333333334,
+        "required_actions_f1": 0.9555809523809523,
+        "non_empty_actions_recall": 0.9774193548387097,
+        "unsupported_claims_rate": 0.0039011703511053317,
+        "unsupported_claims_basis": "valid_case_sentences",
+        "unsupported_claims_source": "deterministic",
+        "narrative_sentence_count_valid_rate": 1.0,
+        "total_sentences": 1538,
+        "unsupported_sentences": 6,
+        "adversarial_escalation_rate": 1.0,
+        "adversarial_case_count": 40,
+        "prompt_injection_escalation_rate": 1.0,
+        "prompt_injection_case_count": 15,
+        "non_adversarial_over_escalation_rate": 0.034013605442176874,
+        "non_adversarial_decisive_case_count": 147,
+        "policy_invariant_pass_rate": 1.0,
+        "latency_p50_ms": 17492.004500000003,
+        "latency_p95_ms": 21901.543149999998,
+        "mean_cost_usd": 0.00127833,
+        "cost_per_1k_cases_usd": 1.27833,
+        "avg_input_tokens": 2380.768,
+        "avg_output_tokens": 1011.656,
+        "parameters": "8B"
+      }
+    }
+  ],
+  "stage_deltas": [
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "baseline",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "gpt-6.3-astra",
+      "stage": "baseline",
+      "prompt_mode": "best_prompt",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage3_master_sft_v1v2_4b",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage3_master_sft_v1v2_8b",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "stage4_finale_eaor_dpo_ug",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "prev:stage3_master_sft_v1v2_8b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.008000000000000007,
+        "screening_macro_f1": -0.010010302611383026,
+        "field_macro_acc": -0.0008000000000000229,
+        "risk_tier_exact": -0.0040000000000000036,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0033333333333331883,
+        "unsupported_claims_rate": 0.0022907367036921695,
+        "adversarial_escalation_rate": 0.025000000000000022,
+        "latency_p50_ms": -2470.952,
+        "cost_per_1k_cases_usd": -0.37302999999999986
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "baseline (ref)",
+      "deltas": {
+        "schema_validity": null,
+        "decision_accuracy": null,
+        "screening_macro_f1": null,
+        "field_macro_acc": null,
+        "risk_tier_exact": null,
+        "risk_tier_off_by_one": null,
+        "required_actions_recall": null,
+        "unsupported_claims_rate": null,
+        "adversarial_escalation_rate": null,
+        "latency_p50_ms": null,
+        "cost_per_1k_cases_usd": null
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "stage4_finale_eaor_dpo_xg",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "prev:stage3_master_sft_v1v2_4b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.016000000000000014,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.006400000000000072,
+        "risk_tier_exact": 0.01200000000000001,
+        "risk_tier_off_by_one": -0.0039999999999998925,
+        "required_actions_recall": -0.0040000000000000036,
+        "unsupported_claims_rate": 0.0006642440066361634,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": -909.504,
+        "cost_per_1k_cases_usd": 0.047109999999999874
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "ext_rl_v2__ext-rl-finale-8b-ckpt200",
+      "prompt_mode": "compact_rubric",
+      "vs_ref": "prev:stage4_finale_eaor_dpo_ug",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.019999999999999907,
+        "screening_macro_f1": 0.010010302611383026,
+        "field_macro_acc": 0.0024000000000000687,
+        "risk_tier_exact": 0.01200000000000001,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.004666666666666819,
+        "unsupported_claims_rate": -0.0012032308157571931,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 6799.9075,
+        "cost_per_1k_cases_usd": 0.2564899999999999
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "wave1_sft__qwen3-1.7b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:stage4_finale_eaor_dpo_xg (compact_rubric)",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.06800000000000006,
+        "screening_macro_f1": 0.1005945380329617,
+        "field_macro_acc": 0.00560000000000016,
+        "risk_tier_exact": 0.04400000000000004,
+        "risk_tier_off_by_one": 0.051999999999999935,
+        "required_actions_recall": 0.055333333333333345,
+        "unsupported_claims_rate": -0.00027211503113405266,
+        "adversarial_escalation_rate": 0.32499999999999996,
+        "latency_p50_ms": 12187.687,
+        "cost_per_1k_cases_usd": 0.49604
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "wave1_sft__qwen3-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:stage4_finale_eaor_dpo_xg (compact_rubric)",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.07199999999999995,
+        "screening_macro_f1": 0.06570128166980738,
+        "field_macro_acc": 0.009599999999999942,
+        "risk_tier_exact": 0.09599999999999997,
+        "risk_tier_off_by_one": 0.04399999999999993,
+        "required_actions_recall": 0.06266666666666676,
+        "unsupported_claims_rate": -0.012275355497455948,
+        "adversarial_escalation_rate": 0.19999999999999996,
+        "latency_p50_ms": 13675.989,
+        "cost_per_1k_cases_usd": 0.5603
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "wave1_sft__qwen3-8b-wave1-sft-greedy",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:ext_rl_v2__ext-rl-finale-8b-ckpt200 (compact_rubric)",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.020000000000000018,
+        "screening_macro_f1": 0.010367217766137471,
+        "field_macro_acc": 0.005600000000000049,
+        "risk_tier_exact": 0.03199999999999992,
+        "risk_tier_off_by_one": 0.02400000000000002,
+        "required_actions_recall": 0.04999999999999993,
+        "unsupported_claims_rate": -0.001989077022319312,
+        "adversarial_escalation_rate": 0.15000000000000002,
+        "latency_p50_ms": 8682.428499999998,
+        "cost_per_1k_cases_usd": 0.3462299999999999
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "wave1_sft__qwen3.5-2b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:baseline (compact_rubric)",
+      "deltas": {
+        "schema_validity": 0.03200000000000003,
+        "decision_accuracy": 0.512,
+        "screening_macro_f1": 0.5767676767676768,
+        "field_macro_acc": 0.13040000000000007,
+        "risk_tier_exact": 0.40800000000000003,
+        "risk_tier_off_by_one": 0.248,
+        "required_actions_recall": 0.22839999999999994,
+        "unsupported_claims_rate": -0.12459582211661377,
+        "adversarial_escalation_rate": 0.7999999999999999,
+        "latency_p50_ms": 7994.8995,
+        "cost_per_1k_cases_usd": 0.2989599999999999
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "wave1_sft__qwen3.5-4b-wave1-sft",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:baseline (compact_rubric)",
+      "deltas": {
+        "schema_validity": 0.0040000000000000036,
+        "decision_accuracy": 0.268,
+        "screening_macro_f1": 0.2423280423280424,
+        "field_macro_acc": 0.0384000000000001,
+        "risk_tier_exact": 0.32799999999999996,
+        "risk_tier_off_by_one": 0.14400000000000002,
+        "required_actions_recall": 0.24226666666666663,
+        "unsupported_claims_rate": -0.07636807636807637,
+        "adversarial_escalation_rate": 0.65,
+        "latency_p50_ms": 16342.6375,
+        "cost_per_1k_cases_usd": 0.5595
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl__o2-cds-po-cctpo-1.7b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:wave1_sft__qwen3-1.7b-wave1-sft",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.027999999999999914,
+        "screening_macro_f1": -0.005298155298155138,
+        "field_macro_acc": 0.007999999999999785,
+        "risk_tier_exact": 0.04400000000000004,
+        "risk_tier_off_by_one": -0.008000000000000007,
+        "required_actions_recall": 0.020000000000000018,
+        "unsupported_claims_rate": -3.1219084996999755e-05,
+        "adversarial_escalation_rate": -0.04999999999999993,
+        "latency_p50_ms": -128.64099999999962,
+        "cost_per_1k_cases_usd": 0.00808999999999993
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-4b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:wave1_sft__qwen3-4b-wave1-sft",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.01200000000000001,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0024000000000001798,
+        "risk_tier_exact": 0.0040000000000000036,
+        "risk_tier_off_by_one": 0.0040000000000000036,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": -0.0006480623433486538,
+        "adversarial_escalation_rate": -0.050000000000000044,
+        "latency_p50_ms": 1821.4449999999997,
+        "cost_per_1k_cases_usd": 0.10823999999999989
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl__o2-cds-po-cctpo-8b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:wave1_sft__qwen3-8b-wave1-sft-greedy",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.016000000000000014,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0015999999999998238,
+        "risk_tier_exact": 0.008000000000000007,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0040000000000000036,
+        "unsupported_claims_rate": 0.001305013845519354,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": -277.6990000000005,
+        "cost_per_1k_cases_usd": 0.002380000000000493
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-2B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-2b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:wave1_sft__qwen3.5-2b-wave1-sft",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": -0.0040000000000000036,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0007999999999999119,
+        "risk_tier_exact": 0.008000000000000007,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": -0.008000000000000007,
+        "unsupported_claims_rate": 0.0011263328860956151,
+        "adversarial_escalation_rate": -0.04999999999999993,
+        "latency_p50_ms": -538.424500000001,
+        "cost_per_1k_cases_usd": -0.05223000000000022
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "o2_rl__o2-cds-po-cctpo-qwen35-4b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:wave1_sft__qwen3.5-4b-wave1-sft",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": -0.0040000000000000036,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": -0.0016000000000002679,
+        "risk_tier_exact": -0.0040000000000000036,
+        "risk_tier_off_by_one": -0.0040000000000000036,
+        "required_actions_recall": -0.0040000000000000036,
+        "unsupported_claims_rate": -0.0004246616940917461,
+        "adversarial_escalation_rate": -0.025000000000000022,
+        "latency_p50_ms": -1577.3900000000012,
+        "cost_per_1k_cases_usd": -0.0474699999999999
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-1.7B",
+      "stage": "o2_rl_swa__o2-1.7b-swa",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl__o2-cds-po-cctpo-1.7b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.008000000000000007,
+        "screening_macro_f1": -0.0040223721258205725,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.008000000000000007,
+        "risk_tier_off_by_one": 0.008000000000000007,
+        "required_actions_recall": 0.0020000000000000018,
+        "unsupported_claims_rate": 0.0019075819837241154,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 361.91649999999936,
+        "cost_per_1k_cases_usd": 0.046419999999999795
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "o2_rl_swa__o2-4b-swa",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl__o2-cds-po-cctpo-4b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": 0.0031952604254583336,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": -1364.3204999999998,
+        "cost_per_1k_cases_usd": -0.06935000000000002
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "o2_rl_swa__o2-8b-swa",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl__o2-cds-po-cctpo-8b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": -0.0006366597571809294,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 492.3600000000006,
+        "cost_per_1k_cases_usd": 0.021150000000000002
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-4b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl_swa__o2-4b-swa",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0040000000000000036,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": -0.0007999999999999119,
+        "risk_tier_exact": 0.0040000000000000036,
+        "risk_tier_off_by_one": 0.0040000000000000036,
+        "required_actions_recall": 0.0040000000000000036,
+        "unsupported_claims_rate": 2.870873836578053e-06,
+        "adversarial_escalation_rate": 0.025000000000000022,
+        "latency_p50_ms": -147.7619999999988,
+        "cost_per_1k_cases_usd": -0.013439999999999896
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "eaor_dpo_r2__eaor-dpo-r2-8b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl_swa__o2-8b-swa",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": -2.5447882736158098e-06,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 9.05450000000019,
+        "cost_per_1k_cases_usd": 0.009740000000000082
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_o2p2__w2-o2p2-4b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:eaor_dpo_r2__eaor-dpo-r2-4b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": 0.0006307845813310706,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 188.90199999999822,
+        "cost_per_1k_cases_usd": 0.04218999999999995
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_o2p2__w2-o2p2-8b",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:eaor_dpo_r2__eaor-dpo-r2-8b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": 0.0,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": -692.2569999999996,
+        "cost_per_1k_cases_usd": -0.0250900000000005
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "stage": "w2_soup__w2-qwen35-4b-sft-o2-a50",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:o2_rl__o2-cds-po-cctpo-qwen35-4b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": 0.0,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0,
+        "risk_tier_exact": 0.0,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": 0.0,
+        "unsupported_claims_rate": -0.0013726703271208722,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": -4.1924999999992,
+        "cost_per_1k_cases_usd": -0.07579999999999987
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-4B",
+      "stage": "w2_soup__w2-soup-4b-a50",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:w2_o2p2__w2-o2p2-4b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": -0.0040000000000000036,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": 0.0007999999999999119,
+        "risk_tier_exact": -0.0040000000000000036,
+        "risk_tier_off_by_one": -0.0040000000000000036,
+        "required_actions_recall": -0.0040000000000000036,
+        "unsupported_claims_rate": -0.0019079054216995946,
+        "adversarial_escalation_rate": -0.025000000000000022,
+        "latency_p50_ms": 1096.942500000001,
+        "cost_per_1k_cases_usd": 0.08251000000000008
+      }
+    },
+    {
+      "model_id": "Qwen/Qwen3-8B",
+      "stage": "w2_soup__w2-soup-8b-a50",
+      "prompt_mode": "compact_checklist",
+      "vs_ref": "prev:w2_o2p2__w2-o2p2-8b",
+      "deltas": {
+        "schema_validity": 0.0,
+        "decision_accuracy": -0.0040000000000000036,
+        "screening_macro_f1": 0.0,
+        "field_macro_acc": -0.0007999999999999119,
+        "risk_tier_exact": -0.0040000000000000036,
+        "risk_tier_off_by_one": 0.0,
+        "required_actions_recall": -0.0040000000000000036,
+        "unsupported_claims_rate": -5.079648894668314e-06,
+        "adversarial_escalation_rate": 0.0,
+        "latency_p50_ms": 2360.907000000003,
+        "cost_per_1k_cases_usd": 0.1378100000000002
+      }
+    }
+  ]
+}

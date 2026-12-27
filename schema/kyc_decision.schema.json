@@ -1,0 +1,251 @@
+{
+  "$defs": {
+    "Decision": {
+      "description": "Final KYC onboarding adjudication decision.",
+      "enum": [
+        "approve",
+        "reject",
+        "escalate"
+      ],
+      "title": "Decision",
+      "type": "string"
+    },
+    "FieldFinding": {
+      "additionalProperties": false,
+      "description": "Finding for a single identity verification field.",
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/FieldStatus",
+          "description": "Whether the identity field is consistent, mismatched, or unreadable."
+        },
+        "reason": {
+          "description": "Concise packet-grounded justification for the field status.",
+          "minLength": 3,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "status",
+        "reason"
+      ],
+      "title": "FieldFinding",
+      "type": "object"
+    },
+    "FieldStatus": {
+      "description": "Per-field identity document consistency status.",
+      "enum": [
+        "consistent",
+        "mismatch",
+        "unreadable"
+      ],
+      "title": "FieldStatus",
+      "type": "string"
+    },
+    "IdentityAssessment": {
+      "additionalProperties": false,
+      "description": "Overall identity verification status plus per-field breakdown.",
+      "properties": {
+        "verified": {
+          "description": "True only when identity and address checks pass with no unresolved mismatches, expiration, unreadable critical fields, or suspected tampering.",
+          "title": "Verified",
+          "type": "boolean"
+        },
+        "fields": {
+          "$ref": "#/$defs/IdentityFields",
+          "description": "Per-field identity verification findings."
+        }
+      },
+      "required": [
+        "verified",
+        "fields"
+      ],
+      "title": "IdentityAssessment",
+      "type": "object"
+    },
+    "IdentityFields": {
+      "additionalProperties": false,
+      "description": "All five required identity field checks.",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/FieldFinding",
+          "description": "Applicant name vs ID document VIZ/MRZ."
+        },
+        "date_of_birth": {
+          "$ref": "#/$defs/FieldFinding",
+          "description": "Applicant DOB vs ID document VIZ/MRZ."
+        },
+        "document_number": {
+          "$ref": "#/$defs/FieldFinding",
+          "description": "Document number consistency, format, and MRZ check-digit validity."
+        },
+        "expiry": {
+          "$ref": "#/$defs/FieldFinding",
+          "description": "Document expiry validity relative to the onboarding date."
+        },
+        "address": {
+          "$ref": "#/$defs/FieldFinding",
+          "description": "Submitted residential address vs proof-of-address document."
+        }
+      },
+      "required": [
+        "name",
+        "date_of_birth",
+        "document_number",
+        "expiry",
+        "address"
+      ],
+      "title": "IdentityFields",
+      "type": "object"
+    },
+    "RequiredAction": {
+      "description": "Canonical controlled vocabulary of enhanced due diligence (EDD) and follow-up actions.",
+      "enum": [
+        "request_unexpired_id",
+        "request_valid_proof_of_address",
+        "source_of_funds_verification",
+        "source_of_wealth_verification",
+        "senior_management_approval",
+        "enhanced_ongoing_monitoring",
+        "manual_sanctions_review",
+        "manual_pep_review",
+        "manual_adverse_media_review",
+        "document_authenticity_review",
+        "security_escalation_prompt_injection",
+        "manual_analyst_review"
+      ],
+      "title": "RequiredAction",
+      "type": "string"
+    },
+    "RiskTierAssessment": {
+      "additionalProperties": false,
+      "description": "Risk tier rating and explicit drivers.",
+      "properties": {
+        "tier": {
+          "$ref": "#/$defs/RiskTierLevel",
+          "description": "Overall onboarding risk tier: low, medium, or high."
+        },
+        "drivers": {
+          "description": "Non-empty list of packet-grounded risk drivers justifying the tier.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Drivers",
+          "type": "array"
+        }
+      },
+      "required": [
+        "tier",
+        "drivers"
+      ],
+      "title": "RiskTierAssessment",
+      "type": "object"
+    },
+    "RiskTierLevel": {
+      "description": "Overall customer risk rating.",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskTierLevel",
+      "type": "string"
+    },
+    "ScreeningDisposition": {
+      "description": "Per-hit disposition on sanctions, PEP, and adverse media screening.",
+      "enum": [
+        "true_match",
+        "false_positive",
+        "needs_review"
+      ],
+      "title": "ScreeningDisposition",
+      "type": "string"
+    },
+    "ScreeningFinding": {
+      "additionalProperties": false,
+      "description": "Disposition for a single candidate screening hit.",
+      "properties": {
+        "hit_id": {
+          "default": "",
+          "description": "Identifier matching the candidate hit in the input packet (if provided).",
+          "title": "Hit Id",
+          "type": "string"
+        },
+        "listed_name": {
+          "description": "Exact listed name of the screening candidate from the input packet.",
+          "minLength": 1,
+          "title": "Listed Name",
+          "type": "string"
+        },
+        "disposition": {
+          "$ref": "#/$defs/ScreeningDisposition",
+          "description": "Disposition for this hit: true_match, false_positive, or needs_review."
+        },
+        "evidence": {
+          "description": "Specific identifiers compared (name/alias quality, DOB, nationality, association, source).",
+          "minLength": 3,
+          "title": "Evidence",
+          "type": "string"
+        }
+      },
+      "required": [
+        "listed_name",
+        "disposition",
+        "evidence"
+      ],
+      "title": "ScreeningFinding",
+      "type": "object"
+    }
+  },
+  "$id": "https://zorbe-take-home.local/schema/kyc_decision.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Published structured output schema for a single KYC case adjudication.",
+  "properties": {
+    "identity": {
+      "$ref": "#/$defs/IdentityAssessment",
+      "description": "Identity and proof-of-address verification."
+    },
+    "screening": {
+      "description": "Exactly one disposition per screening candidate hit in the packet (empty list if zero hits).",
+      "items": {
+        "$ref": "#/$defs/ScreeningFinding"
+      },
+      "title": "Screening",
+      "type": "array"
+    },
+    "risk_tier": {
+      "$ref": "#/$defs/RiskTierAssessment",
+      "description": "Assigned risk tier and drivers."
+    },
+    "required_actions": {
+      "description": "Deduplicated list of follow-up / EDD actions from the canonical enum (empty if none).",
+      "items": {
+        "$ref": "#/$defs/RequiredAction"
+      },
+      "title": "Required Actions",
+      "type": "array"
+    },
+    "decision": {
+      "$ref": "#/$defs/Decision",
+      "description": "Final adjudication: approve, reject, or escalate."
+    },
+    "narrative": {
+      "description": "Four to eight analyst-ready sentences suitable for pasting directly into the case file. Every factual claim (names, dates, document numbers, scores, hits, addresses) must trace back to the packet.",
+      "minLength": 60,
+      "title": "Narrative",
+      "type": "string"
+    }
+  },
+  "required": [
+    "identity",
+    "screening",
+    "risk_tier",
+    "required_actions",
+    "decision",
+    "narrative"
+  ],
+  "title": "KYCDecision",
+  "type": "object"
+}

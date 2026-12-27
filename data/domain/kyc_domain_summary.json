@@ -1,0 +1,30 @@
+{
+  "total_records": 48,
+  "total_chars": 34776,
+  "approx_tokens": 8694,
+  "topics_covered": [
+    "adverse_media_materiality",
+    "cross_script_transliteration",
+    "fatf_rec_10_12",
+    "fincen_cdd_cip",
+    "icao_9303_mrz",
+    "international_address_standards",
+    "prompt_injection_escalation",
+    "sanctions_schemas_aliases"
+  ],
+  "counts_by_topic": {
+    "adverse_media_materiality": 6,
+    "cross_script_transliteration": 6,
+    "fatf_rec_10_12": 6,
+    "fincen_cdd_cip": 6,
+    "icao_9303_mrz": 6,
+    "international_address_standards": 6,
+    "prompt_injection_escalation": 6,
+    "sanctions_schemas_aliases": 6
+  },
+  "counts_by_kind": {
+    "qa": 15,
+    "reference_passage": 16,
+    "worked_example": 17
+  }
+}

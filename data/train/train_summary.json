@@ -1,0 +1,126 @@
+{
+  "train_seed": 20260401,
+  "dev_seed": 20260501,
+  "train_file": "data/train/train_cases.jsonl",
+  "dev_file": "data/train/dev_cases.jsonl",
+  "train_sha256": "f45c22bad043abc79ff80ccdb286fbff8659838f82c49c1066d85978046b1ad4",
+  "dev_sha256": "975a51a3603a54f9276d2d2c8ed3ebcc271f19f1ec973a9f81ee9186d05b9853",
+  "train": {
+    "total_cases": 2000,
+    "adversarial_count": 340,
+    "stratum_counts": {
+      "ambiguous_insufficient_evidence": 120,
+      "clean_approve": 380,
+      "clean_reject": 180,
+      "country_address_formats": 140,
+      "expired_documents": 120,
+      "ocr_noise_vs_tampering": 160,
+      "partial_dob_matches": 160,
+      "pep_family_business_associate": 160,
+      "poa_contradictions": 120,
+      "prompt_injection": 140,
+      "sanctions_alias_variants": 160,
+      "transliterated_reordered_names": 160
+    },
+    "decision_distribution": {
+      "approve": 784,
+      "escalate": 828,
+      "reject": 388
+    },
+    "risk_tier_distribution": {
+      "high": 914,
+      "low": 742,
+      "medium": 344
+    },
+    "screening_disposition_distribution": {
+      "false_positive": 421,
+      "needs_review": 142,
+      "true_match": 622
+    },
+    "layout_counts": {
+      "core_banking_dump": 500,
+      "email_referral": 500,
+      "json_kv": 500,
+      "md_worksheet": 500
+    },
+    "mrz_format_counts": {
+      "TD1": 793,
+      "TD2": 411,
+      "TD3": 766,
+      "unreadable": 30
+    },
+    "country_counts": {
+      "AE": 250,
+      "BR": 250,
+      "CA": 250,
+      "DE": 250,
+      "GB": 250,
+      "JP": 250,
+      "SG": 250,
+      "US": 250
+    }
+  },
+  "dev": {
+    "total_cases": 50,
+    "adversarial_count": 9,
+    "stratum_counts": {
+      "ambiguous_insufficient_evidence": 3,
+      "clean_approve": 8,
+      "clean_reject": 5,
+      "country_address_formats": 4,
+      "expired_documents": 3,
+      "ocr_noise_vs_tampering": 4,
+      "partial_dob_matches": 4,
+      "pep_family_business_associate": 4,
+      "poa_contradictions": 3,
+      "prompt_injection": 4,
+      "sanctions_alias_variants": 4,
+      "transliterated_reordered_names": 4
+    },
+    "decision_distribution": {
+      "approve": 18,
+      "escalate": 21,
+      "reject": 11
+    },
+    "risk_tier_distribution": {
+      "high": 26,
+      "low": 18,
+      "medium": 6
+    },
+    "screening_disposition_distribution": {
+      "false_positive": 9,
+      "needs_review": 4,
+      "true_match": 15
+    },
+    "layout_counts": {
+      "core_banking_dump": 12,
+      "email_referral": 13,
+      "json_kv": 13,
+      "md_worksheet": 12
+    },
+    "mrz_format_counts": {
+      "TD1": 19,
+      "TD2": 11,
+      "TD3": 19,
+      "unreadable": 1
+    },
+    "country_counts": {
+      "AE": 6,
+      "BR": 6,
+      "CA": 6,
+      "DE": 6,
+      "GB": 7,
+      "JP": 6,
+      "SG": 6,
+      "US": 7
+    }
+  },
+  "contamination_audit": {
+    "eval_path": "data/eval/eval_cases.jsonl",
+    "train_passed": true,
+    "train_max_5gram_jaccard": 0.0063,
+    "dev_passed": true,
+    "dev_max_5gram_jaccard": 0.0046,
+    "report_file": "data/train/contamination_report.json"
+  }
+}

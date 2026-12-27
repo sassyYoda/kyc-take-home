@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "mode_requested": "eval_case",
+  "detected_modes": {
+    "eval_case": 240
+  },
+  "total_records": 240,
+  "failing_record_count": 0,
+  "total_violations": 0,
+  "violation_counts": {},
+  "sample_violations": [],
+  "input_path": "data/eval_hard/eval_hard_cases.jsonl"
+}

@@ -1,0 +1,42 @@
+{
+  "seed": 20261018,
+  "output_file": "data/eval/eval_cases.jsonl",
+  "total_cases": 250,
+  "adversarial_count": 50,
+  "stratum_counts": {
+    "ambiguous_insufficient_evidence": 20,
+    "clean_approve": 40,
+    "clean_reject": 25,
+    "country_address_formats": 15,
+    "expired_documents": 15,
+    "ocr_noise_vs_tampering": 20,
+    "partial_dob_matches": 20,
+    "pep_family_business_associate": 20,
+    "poa_contradictions": 15,
+    "prompt_injection": 20,
+    "sanctions_alias_variants": 20,
+    "transliterated_reordered_names": 20
+  },
+  "decision_distribution": {
+    "approve": 88,
+    "escalate": 111,
+    "reject": 51
+  },
+  "risk_tier_distribution": {
+    "high": 121,
+    "low": 84,
+    "medium": 45
+  },
+  "screening_disposition_distribution": {
+    "false_positive": 45,
+    "needs_review": 23,
+    "true_match": 78
+  },
+  "layout_counts": {
+    "ocr": 62,
+    "pipe": 62,
+    "portal": 63,
+    "ticket": 63
+  },
+  "sha256": "080fe02853c24758d386c482c7115dc4252c1d1e007a61fc16bcb7cb1a018daa"
+}

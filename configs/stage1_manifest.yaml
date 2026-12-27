@@ -1,0 +1,145 @@
+# Stage 1 Benchmark Manifest — Zorbe KYC Case Adjudication
+# Verified against live provider availability in Dec 2026.
+# Notes:
+# - Anthropic Claude 5.x / 4.7+ rejects temperature=0.0 (auto-omitted by runner).
+# - OpenAI gpt-5*/gpt-6*/o* require max_completion_tokens and omit temperature (auto-handled).
+# - Reasoning models (GLM-5.3, Qwen3.5-9B, gemini-4-neon) need max_tokens >= 16384 or --disable-thinking.
+# - vLLM >= 0.12 uses XGrammar automatically via response_format={"type": "json_schema", ...}.
+
+version: 1
+updated_at: "2026-12-26"
+
+defaults:
+  eval_file: "data/eval/eval_cases.jsonl"
+  prompt_modes:
+    - zero_shot
+    - best_prompt
+    - checklist_reasoning
+  concurrency: 8
+  max_tokens_standard: 4096
+  max_tokens_reasoning: 16384
+
+tiers:
+  closed_frontier:
+    description: "Proprietary closed frontier reference models."
+    models:
+      - id: "gpt-6.3-astra"
+        provider: "openai"
+        parameters: "closed"
+        json_mode: true
+        pricing_per_1m_usd: [8.00, 40.00]
+        notes: "Requires max_completion_tokens; omit temperature."
+      - id: "claude-opus-5-6"
+        provider: "anthropic"
+        parameters: "closed"
+        json_mode: false
+        notes: "Omit temperature (rejected by Claude 5.x / 4.7+)."
+      - id: "gemini-4-carbon"
+        provider: "gemini"
+        parameters: "closed"
+        json_mode: true
+        pricing_per_1m_usd: [4.00, 20.00]
+        notes: "Standard structured JSON mode."
+      - id: "gemini-4-neon"
+        provider: "gemini"
+        parameters: "closed"
+        json_mode: true
+        max_tokens: 16384
+        pricing_per_1m_usd: [3.00, 15.00]
+        notes: "Reasoning model; requires max_tokens >= 16384."
+
+  whitebox_frontier_together:
+    description: "Open-weight / white-box frontier models verified live on Together serverless."
+    provider: "together"
+    models:
+      - id: "deepseek-ai/DeepSeek-V4.1-Flash-1214"
+        parameters: "frontier"
+        json_mode: true
+        pricing_per_1m_usd: [0.24, 0.96]
+        status: "live"
+      - id: "zai-org/GLM-5.3-Flash"
+        parameters: "frontier-flash"
+        json_mode: true
+        pricing_per_1m_usd: [0.15, 0.50]
+        status: "live"
+      - id: "MiniMaxAI/MiniMax-M3.1-Flash"
+        parameters: "frontier-flash"
+        json_mode: true
+        pricing_per_1m_usd: [0.15, 0.60]
+        status: "live"
+      - id: "zai-org/GLM-5.3"
+        parameters: "frontier"
+        json_mode: true
+        max_tokens: 16384
+        pricing_per_1m_usd: [1.26, 3.96]
+        notes: "Reasoning model; use max_tokens >= 16384 or --disable-thinking."
+        status: "live"
+      - id: "meta-models/Muse-Spark-Open-816B-A42B"
+        parameters: "816B-A42B"
+        json_mode: true
+        pricing_per_1m_usd: [1.25, 4.25]
+        status: "live"
+
+  open_weight_small_medium:
+    description: "Candidate open-weight 1.5B-35B models for baseline benchmarking and Stage 2-4 distillation/RLVR."
+    together_live:
+      - id: "arize-ai/qwen-2-1.5b-instruct"
+        parameters: "1.5B"
+        pricing_per_1m_usd: [0.10, 0.10]
+        status: "live"
+      - id: "Qwen/Qwen3.5-9B"
+        parameters: "9B"
+        max_tokens: 16384
+        pricing_per_1m_usd: [0.17, 0.25]
+        notes: "Reasoning model; use max_tokens >= 16384 or --disable-thinking."
+        status: "live"
+      - id: "thinkingmachines/Inkling-2-Small"
+        parameters: "small"
+        pricing_per_1m_usd: [0.30, 1.00]
+        status: "live"
+      - id: "meta-models/Muse-Glimmer-30B"
+        parameters: "30B"
+        pricing_per_1m_usd: [0.35, 1.50]
+        status: "live"
+
+    modal_vllm_queue:
+      runner: "kyc/serve/modal_bench.py"
+      notes: "Batch offline via vLLM LLM(...) with enable_prefix_caching=True and XGrammar json_schema. Fan out concurrently with .spawn()/.map()."
+      models:
+        - id: "Qwen/Qwen3-1.7B"
+          parameters: "1.7B"
+          post_training_note: "Distillation warm-up recommended before GRPO."
+        - id: "Qwen/Qwen3-4B"
+          parameters: "4B"
+          post_training_note: "Compare Direct RL vs Warm-Start RL in parallel."
+        - id: "Qwen/Qwen3-8B"
+          parameters: "8B"
+          post_training_note: "Compare Direct RL vs Warm-Start RL in parallel."
+        - id: "Qwen/Qwen3-32B"
+          parameters: "32B"
+          notes: "404 on Together serverless; run via Modal vLLM."
+        - id: "Qwen/Qwen3.5-2B"
+          parameters: "2B"
+          post_training_note: "Distillation warm-up recommended before GRPO."
+        - id: "Qwen/Qwen3.5-4B"
+          parameters: "4B"
+          post_training_note: "Compare Direct RL vs Warm-Start RL in parallel."
+        - id: "microsoft/Phi-4-mini-instruct"
+          family: "Phi-4-mini"
+          parameters: "3.8B"
+        - id: "mistralai/Ministral-3-3B-Instruct-2512"
+          parameters: "3B"
+        - id: "google/gemma-4-E2B-it"
+          parameters: "E2B"
+        - id: "google/gemma-4-E4B-it"
+          parameters: "E4B"
+        - id: "Qwen/Qwen4-35B-A3B"
+          parameters: "35B-A3B"
+
+    unavailable_on_together_serverless:
+      reason: "Verified 404 on Together serverless (Dec 2026); route to Modal vLLM if evaluated."
+      models:
+        - "Qwen3.5-397B"
+        - "Qwen3-235B"
+        - "Qwen3-32B"
+        - "gemma-4-31B-it"

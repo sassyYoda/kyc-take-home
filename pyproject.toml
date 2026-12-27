@@ -1,0 +1,27 @@
+[project]
+name = "kyc-take-home"
+version = "0.1.0"
+description = "Zorbe KYC Case Adjudication — benchmarking, domain adaptation, distillation, RLVR post-training, and serving"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.7",
+    "jsonschema>=4.20",
+    "httpx>=0.27",
+    "openai>=1.50",
+    "pyyaml>=6.0",
+    "numpy>=1.26",
+    "scikit-learn>=1.5",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["kyc*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
