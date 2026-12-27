@@ -100,14 +100,14 @@ def _upload_from_modal(
 ) -> list[dict[str, Any]]:
     import modal  # type: ignore[import-not-found]
 
-    image = modal.Image.debian_slim(python_version="3.11").pip_install(
+    image = modal.Image.debian_slim(python_version="3.13").pip_install(
         "huggingface_hub>=0.27",
         "hf_transfer>=0.1.9",
     )
     vol = modal.Volume.from_name(VOLUME_NAME, create_if_missing=False)
     app = modal.App("kyc-hf-exporter", image=image)
 
-    @app.function(volumes={VOLUME_MOUNT: vol}, timeout=1800)
+    @app.function(volumes={VOLUME_MOUNT: vol}, timeout=1800, serialized=True)
     def push_one(
         repo_id: str,
         container_dir: str,

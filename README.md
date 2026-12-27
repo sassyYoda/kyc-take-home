@@ -104,7 +104,10 @@ print(resp_2b.choices[0].message.content)
 
 *When `system` is omitted, `modal_vllm.py` automatically injects the canonical `compact_checklist` adjudication rubric. Custom `system` messages are preserved verbatim.*
 
-### Authenticated Weights Download & 1-Command Hugging Face Upload
+### Model Weights (Hugging Face Hub & Authenticated Direct Download)
+
+- **4B Primary (`zorbe-kyc-o2-cds-po-cctpo-4b`):** [`https://huggingface.co/sassyYoda/zorbe-kyc-o2-cds-po-cctpo-4b`](https://huggingface.co/sassyYoda/zorbe-kyc-o2-cds-po-cctpo-4b) (Apache-2.0, `model.safetensors`, tokenizer, config, model card)
+- **2B Compact (`zorbe-kyc-o2-cds-po-cctpo-qwen35-2b`):** [`https://huggingface.co/sassyYoda/zorbe-kyc-o2-cds-po-cctpo-qwen35-2b`](https://huggingface.co/sassyYoda/zorbe-kyc-o2-cds-po-cctpo-qwen35-2b) (Apache-2.0, `model.safetensors`, tokenizer, processor config, model card)
 
 ```bash
 # Inspect downloadable safetensors manifests (Bearer auth required)
